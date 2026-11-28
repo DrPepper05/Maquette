@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bobro: a pixel kitten that lives on your Mac · by Maquette</title>
-<meta name="description" content="Bobro is a tiny pixel kitten for your Mac. It taps along while you type, grows up, and wants you to take breaks. Build yours and reserve it.">
-<meta property="og:title" content="Bobro: a pixel kitten that lives on your Mac">
+<title>Kneady: a pixel kitten that lives on your Mac · by Maquette</title>
+<meta name="description" content="Kneady is a tiny pixel kitten for your Mac. It taps along while you type, grows up, and wants you to take breaks. Build yours and reserve it.">
+<meta property="og:title" content="Kneady: a pixel kitten that lives on your Mac">
 <meta property="og:description" content="It taps along while you type and grows up with you. Build yours and reserve it.">
-<meta property="og:image" content="https://maquette.ro/bobro/img/icon.png">
+<meta property="og:image" content="https://maquette.ro/kneady/img/icon.png">
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -130,7 +130,7 @@
     </div>
 
     <div>
-      <h1>Bobro</h1>
+      <h1>Kneady</h1>
       <p class="tag">A pixel kitten that lives on your Mac and eats your typing.</p>
 
       <div class="pick" role="group" aria-label="Build your kitten">
@@ -180,14 +180,14 @@
   </section>
 
   <section aria-labelledby="next" id="vote-section">
-    <h2 class="section-title" id="next">What should Bobro do next?</h2>
+    <h2 class="section-title" id="next">What should Kneady do next?</h2>
     <p class="lead">Pick up to 2. We build what most people want.</p>
     <div data-vote="page"></div>
   </section>
 </main>
 
 <footer class="wrap">
-  <p><span>Bobro is made by <a href="/">Maquette</a></span><span>Your typing stays yours: Bobro sees that you type, never what.</span>
+  <p><span>Kneady is made by <a href="/">Maquette</a></span><span>Your typing stays yours: Kneady sees that you type, never what.</span>
      <a class="tip-link" href="[YOUR BUY ME A COFFEE LINK]" target="_blank" rel="noopener">Buy the kitten a coffee</a></p>
 </footer>
 
@@ -197,7 +197,7 @@
   async function send(fields) {
     const res = await fetch('https://api.web3forms.com/submit', {
       method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ access_key: ACCESS_KEY, from_name: 'Bobro page (maquette.ro/bobro)', ...fields })
+      body: JSON.stringify({ access_key: ACCESS_KEY, from_name: 'Kneady page (maquette.ro/kneady)', ...fields })
     });
     const json = await res.json();
     if (!json.success) throw new Error(json.message || 'failed');
@@ -319,7 +319,7 @@
     if (!emailOK(email)) { err.textContent = 'Please check your email address and try again.'; err.hidden = false; f.email.focus(); return; }
     const btn = f.querySelector('button'); btn.disabled = true;
     try {
-      await send({ subject: 'Bobro: new reservation', email, kitten: describe() });
+      await send({ subject: 'Kneady: new reservation', email, kitten: describe() });
       reservedEmail = email;
       document.getElementById('reserve-box').hidden = true;
       document.getElementById('vote-section').hidden = true;   // they vote in the thank-you card instead
@@ -333,7 +333,7 @@
   const ICON_COLORS = { X: '#2A2320', S: '#FFFFFF', Y: '#FFD34D', G: '#7ED957', I: '#B9BED9', M: '#8FD3B6', L: '#8FA6FF',
                         R: '#E63946', A: '#C98A4B', a: '#8A5A2E' };
   const IDEAS = [
-    ['real', 'My real cat as Bobro', 'Send a photo, get its pixel twin',
+    ['real', 'My real cat as Kneady', 'Send a photo, get its pixel twin',
       ['..........', '.XXXXXXXX.', '.XSSSSSSX.', '.XSYSSSSX.', '.XSSSSGSX.', '.XSSGGGGX.', '.XGGGGGGX.', '.XXXXXXXX.']],
     ['cafe', 'Cat Café', "My friends' cats on my screen",
       ['...I.I....', '....I.I...', '.XXXXXXX..', '.XMMMMMXXX', '.XSSSSSX.X', '.XSSSSSXXX', '..XSSSX...', '..XXXXX...']],
@@ -357,7 +357,7 @@
     const tiles = document.createElement('div'); tiles.className = 'tiles';
     const foot = document.createElement('div'); foot.className = 'vote-foot';
     const other = document.createElement('input');
-    other.type = 'text'; other.maxLength = 300; other.placeholder = 'My idea: Bobro should…'; other.hidden = true;
+    other.type = 'text'; other.maxLength = 300; other.placeholder = 'My idea: Kneady should…'; other.hidden = true;
     other.setAttribute('aria-label', 'Your idea');
     const btn = document.createElement('button'); btn.className = 'btn'; btn.type = 'button'; btn.textContent = 'Send my vote'; btn.hidden = true;
     const msg = document.createElement('p'); msg.className = 'msg'; msg.setAttribute('role', 'status');
@@ -387,7 +387,7 @@
       if (ideas.length === 0 && !idea) { msg.className = 'msg err'; msg.textContent = 'Write your idea, or pick one of the tiles.'; return; }
       btn.disabled = true;
       try {
-        await send({ subject: 'Bobro: vote', ideas: ideas.join(', ') || '(none)', own_idea: idea || '(none)',
+        await send({ subject: 'Kneady: vote', ideas: ideas.join(', ') || '(none)', own_idea: idea || '(none)',
                      email: where === 'after-reserve' ? reservedEmail : '(anonymous)', kitten: describe() });
         tiles.remove(); foot.remove();
         msg.className = 'msg'; msg.textContent = 'Thank you! The most wanted ideas get built first.';
