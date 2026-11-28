@@ -67,6 +67,29 @@
   .err { display: none; color: var(--red); }
   .hp { position: absolute; left: -9999px; }
 
+  .builder { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 24px; align-items: start; }
+  @media (max-width: 760px) { .builder { grid-template-columns: 1fr; } }
+  .stage { background: var(--wall); border: 3px solid var(--ink); border-radius: 12px; padding: 14px; display: grid; place-items: center;
+           background-image: linear-gradient(to top, #C98A4B 0 22%, var(--ink) 22% calc(22% + 3px), transparent calc(22% + 3px)); }
+  .stage canvas { width: 100%; max-width: 312px; height: auto; image-rendering: pixelated; }
+  .controls { display: grid; gap: 14px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opt { font-family: "Pixelify Sans", monospace; font-size: 15px; background: #fff; border: 2px solid var(--ink); border-radius: 8px;
+         padding: 6px 12px; box-shadow: none; display: inline-flex; align-items: center; gap: 8px; }
+  .opt[aria-pressed="true"] { background: var(--yellow); box-shadow: 2px 2px 0 var(--ink); }
+  .opt i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--ink); display: inline-block; }
+  label.chip.real { background: #fff; }
+  .summary { margin: 0; font-size: 17px; }
+  .controls > .btn { justify-self: start; }
+  .ideas { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin-bottom: 18px; }
+  label.idea { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; row-gap: 4px; align-content: start; background: var(--paper);
+         border: 2px solid var(--ink); border-radius: 10px; padding: 12px; cursor: pointer; }
+  label.idea input { grid-row: span 2; margin-top: 4px; accent-color: var(--ink); width: 18px; height: 18px; }
+  label.idea b { font-family: "Pixelify Sans", monospace; font-weight: 500; font-size: 17px; line-height: 1.25; }
+  label.idea span { font-size: 14px; color: var(--muted); line-height: 1.4; }
+  label.idea:has(input:checked) { background: var(--yellow); }
+  label.idea:has(input:checked) span { color: var(--ink); }
+  label.idea:focus-within { outline: 3px solid #3A6FD8; outline-offset: 3px; }
   .tip { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
   .tip img { width: 120px; }
   .tip div { flex: 1 1 320px; }
@@ -83,6 +106,7 @@
       <div class="actions">
         <a class="btn" href="#reserve">Reserve your kitten</a>
         <a class="btn alt" href="#wishes">Tell us what it should do</a>
+        <a class="btn alt" id="tip-link-top" href="[YOUR BUY ME A COFFEE LINK]" target="_blank" rel="noopener">Buy the kitten a coffee</a>
       </div>
       <p class="small">Free to reserve · for macOS 14 Sonoma or later · coming soon</p>
     </div>
@@ -90,6 +114,22 @@
 </header>
 
 <main class="wrap">
+  <section id="build" aria-labelledby="build-h">
+    <h2 id="build-h">Build your own Bobro</h2>
+    <p class="lead">Pick a body, a coat and a hat. This is the real pixel art from the app; your kitten will look exactly like this on your Mac.</p>
+    <div class="builder">
+      <div class="stage"><canvas id="cat" width="312" height="276" role="img" aria-label="Your kitten"></canvas></div>
+      <div class="controls">
+        <fieldset><legend>Body</legend><div class="opts" id="opt-body"></div></fieldset>
+        <fieldset><legend>Coat</legend><div class="opts" id="opt-coat"></div></fieldset>
+        <fieldset><legend>Hat <span class="small">(grown-up kittens pick one)</span></legend><div class="opts" id="opt-hat"></div></fieldset>
+        <label class="chip real"><input type="checkbox" id="real-cat"><span>I want Bobro to look like <strong>my real cat</strong>. I'd send a photo and get a pixel twin.</span></label>
+        <p class="summary pixel" id="summary" aria-live="polite"></p>
+        <a class="btn" href="#reserve">Reserve this kitten</a>
+      </div>
+    </div>
+  </section>
+
   <section aria-labelledby="what">
     <h2 id="what">A pet that works when you work</h2>
     <div class="grid">
@@ -115,6 +155,8 @@
         <input type="hidden" name="subject" value="Bobro: new reservation">
         <input type="hidden" name="from_name" value="Bobro page (maquette.ro/bobro)">
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="kitten" id="kitten-field" value="">
+        <p class="small" id="kitten-line"></p>
         <div class="row">
           <label class="field">Your email
             <input type="email" name="email" required autocomplete="email" placeholder="you@example.com">
@@ -131,15 +173,27 @@
   </section>
 
   <section id="wishes" aria-labelledby="wishes-h">
-    <h2 id="wishes-h">What should Bobro do next?</h2>
-    <p class="lead">We're building Bobro around what people actually want. Tick everything you'd love, and tell us anything else.</p>
+    <h2 id="wishes-h">What do you feel it should do?</h2>
+    <p class="lead">We're building Bobro around what people actually want. These are the big ideas on the table: tick the ones you'd really use, then the small things you'd love, and tell us anything else.</p>
     <div class="panel">
       <form id="wish-form" novalidate>
         <input type="hidden" name="subject" value="Bobro: feature wish">
         <input type="hidden" name="from_name" value="Bobro page (maquette.ro/bobro)">
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <fieldset>
-          <legend>I'd love…</legend>
+          <legend>Big ideas: I'd really use…</legend>
+          <div class="ideas">
+            <label class="idea"><input type="checkbox" name="idea" value="Your real cat as Bobro"><b>Your real cat, as Bobro</b><span>Send a photo of your cat and get its pixel twin: same coat, pattern and eyes, living on your Mac.</span></label>
+            <label class="idea"><input type="checkbox" name="idea" value="Hairball"><b>Hairball: stop repeating yourself to your AI</b><span>For people who code with AI: the cat notices the things you keep telling your assistant ("use pnpm", "don't touch that file") and turns them into a rule, so you never say it again. Opt-in, and it never reads your keystrokes.</span></label>
+            <label class="idea"><input type="checkbox" name="idea" value="Snitch Cat"><b>Snitch Cat: a lie detector for your coding agent</b><span>Your AI says "all tests pass". The cat checks, and hisses if it isn't true.</span></label>
+            <label class="idea"><input type="checkbox" name="idea" value="Cat Café"><b>Cat Café: work next to your friends</b><span>Your friends' cats sit on your screen and type when they type. Shared sprints, group streaks, naps together on breaks.</span></label>
+            <label class="idea"><input type="checkbox" name="idea" value="Draft Cat"><b>Draft Cat: finish your thesis or book</b><span>Tell it your deadline. It works out how much to write each day, grows when your draft grows, and gets worried when you fall behind.</span></label>
+            <label class="idea"><input type="checkbox" name="idea" value="Paw Trail"><b>Paw Trail: client updates, written for you</b><span>For freelancers: at the end of the day the cat brings you a draft update for each client, from your commits.</span></label>
+            <label class="idea"><input type="checkbox" name="idea" value="Limit Cat"><b>Limit Cat: your AI usage meter</b><span>The cat's fullness shows how much of your AI coding limit is left. It gets sweaty near the cap and naps until it resets.</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Small things I'd love…</legend>
           <div class="chips">
             <label class="chip"><input type="checkbox" name="wish" value="Different meows and keyboard sounds">Different meows and keyboard sounds (soft, clicky, typewriter)</label>
             <label class="chip"><input type="checkbox" name="wish" value="Holiday mode">A holiday mode, so it doesn't get hungry while I'm away</label>
@@ -147,7 +201,6 @@
             <label class="chip"><input type="checkbox" name="wish" value="Focus timer">A focus timer (Pomodoro) the kitten keeps with me</label>
             <label class="chip"><input type="checkbox" name="wish" value="More cats and outfits">More cat breeds, colours, hats and clothes</label>
             <label class="chip"><input type="checkbox" name="wish" value="Kittens play together">My kittens playing with each other on screen</label>
-            <label class="chip"><input type="checkbox" name="wish" value="Friends' kittens visit">My friends' kittens visiting mine</label>
             <label class="chip"><input type="checkbox" name="wish" value="Toys">Toys (yarn ball, laser dot) during my breaks</label>
             <label class="chip"><input type="checkbox" name="wish" value="iPhone companion">An iPhone widget to check on my kitten</label>
             <label class="chip"><input type="checkbox" name="wish" value="Windows version">A Windows version</label>
@@ -206,6 +259,7 @@
       const body = { access_key: ACCESS_KEY };
       for (const [k, v] of data.entries()) {
         if (k === 'wish') body.wishes = body.wishes ? body.wishes + ', ' + v : v;
+        else if (k === 'idea') body.big_ideas = body.big_ideas ? body.big_ideas + ', ' + v : v;
         else if (k !== 'botcheck') body[k] = v;
       }
       if (data.get('botcheck')) return;
@@ -231,10 +285,72 @@
   const emailOK = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
   wire(document.getElementById('reserve-form'), (f) => emailOK(f.email.value.trim()));
   wire(document.getElementById('wish-form'), (f) => {
-    const any = f.querySelectorAll('input[name=wish]:checked').length > 0 || f.message.value.trim() !== '';
+    const any = f.querySelectorAll('input[name=wish]:checked, input[name=idea]:checked').length > 0 || f.message.value.trim() !== '';
     const mail = f.email.value.trim();
     return any && (mail === '' || emailOK(mail));
   });
+
+  // ---------- Build your own Bobro: the app's real pixel art, drawn on a canvas ----------
+  const HATS = { cap: 'Dev cap', bard: 'Bard hat', bow: 'Big bow', laurel: 'Laurel wreath', beanie: 'Beanie', beret: 'Beret',
+                 flowers: 'Flower crown', crown: 'Little crown', wizard: 'Wizard hat', chef: 'Chef hat', royal: 'Royal crown' };
+  const state = { body: 'tabby', coat: 'ginger', hat: 'cap', real: false, blink: false };
+  let DATA = null;
+  const canvas = document.getElementById('cat'), ctx = canvas.getContext('2d');
+
+  function shade(h, f) {
+    const n = parseInt(h.slice(1), 16);
+    return '#' + [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(v * f).toString(16).padStart(2, '0')).join('');
+  }
+  function palette(skin, coatName) {
+    const p = { ...skin.colors };
+    const coat = skin.coats[coatName] || skin.coats[skin.defaultCoat];
+    p['#'] = coat.fur;
+    p['d'] = coat.dark || skin.colors.d || shade(coat.fur, 0.78);
+    return p;
+  }
+  function draw() {
+    if (!DATA) return;
+    const skin = DATA.skins[state.body], H = DATA.headroom, p = palette(skin, state.coat);
+    const rows = [...Array(H).fill('.'.repeat(skin.w)), ...skin.frames[state.blink ? 'blink_rest' : 'happy_rest']];
+    const layers = [rows, skin.layers.collar];
+    if (state.hat) layers.push(skin.layers['hat_' + state.hat]);
+    const px = Math.floor(Math.min(canvas.width / skin.w, canvas.height / (skin.h + H)));
+    const ox = Math.floor((canvas.width - skin.w * px) / 2), oy = canvas.height - (skin.h + H) * px;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const L of layers) L.forEach((row, y) => [...row].forEach((ch, x) => {
+      if (ch === '.' || !p[ch]) return;
+      ctx.fillStyle = p[ch];
+      ctx.fillRect(ox + x * px, oy + y * px, px, px);
+    }));
+  }
+  function button(label, on, onClick, swatch) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'opt'; b.setAttribute('aria-pressed', String(on));
+    if (swatch) { const i = document.createElement('i'); i.style.background = swatch; b.appendChild(i); }
+    b.appendChild(document.createTextNode(label));
+    b.addEventListener('click', onClick);
+    return b;
+  }
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  function render() {
+    const skin = DATA.skins[state.body];
+    const body = document.getElementById('opt-body'), coat = document.getElementById('opt-coat'), hat = document.getElementById('opt-hat');
+    body.replaceChildren(...Object.keys(DATA.skins).map((n) => button(cap(n), n === state.body, () => {
+      state.body = n; if (!DATA.skins[n].coats[state.coat]) state.coat = DATA.skins[n].defaultCoat; render();
+    })));
+    coat.replaceChildren(...Object.keys(skin.coats).map((c) => button(cap(c), c === state.coat, () => { state.coat = c; render(); }, skin.coats[c].fur)));
+    hat.replaceChildren(button('No hat', !state.hat, () => { state.hat = null; render(); }),
+      ...Object.entries(HATS).map(([id, name]) => button(name, id === state.hat, () => { state.hat = id; render(); })));
+    const line = `${cap(state.body)} · ${state.coat}${state.hat ? ' · ' + HATS[state.hat] : ''}${state.real ? ' · my real cat' : ''}`;
+    document.getElementById('summary').textContent = 'Your kitten: ' + line;
+    document.getElementById('kitten-field').value = line;
+    document.getElementById('kitten-line').textContent = 'Reserving: ' + line + ' (change it above)';
+    draw();
+  }
+  document.getElementById('real-cat').addEventListener('change', (e) => { state.real = e.target.checked; render(); });
+  fetch('builder.json').then((r) => r.json()).then((d) => { DATA = d; render(); });
+  // a blink every few seconds
+  setInterval(() => { state.blink = true; draw(); setTimeout(() => { state.blink = false; draw(); }, 160); }, 3200);
 </script>
 </body>
 </html>
