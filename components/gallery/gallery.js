@@ -8,9 +8,9 @@
  */
 var PROJECTS = [
   {
-    slug: 'kneady',
-    href: 'kneady/',
-    title: 'Kneady',
+    slug: 'bobro',
+    href: 'bobro/',
+    title: 'Bobro',
     client: 'Maquette (own product)',
     year: 2026,
     category: 'Mac App · Own Product',

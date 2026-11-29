@@ -14,7 +14,7 @@ Never add a fourth typeface: no new Google Fonts family, no custom `@font-face`,
 
 **Exception (user decision, 2026-11-24):** the fictional client mockups in `projects/*/` (Northwind, Lumen, Forge, Verdant, Atlas — the pages screenshotted into `assets/projects/*.jpg` for the carousel) each use their own brand typefaces so they read as different companies. This exemption covers only `projects/*/`; Maquette's own pages stay on the three fonts above.
 
-**Exception (user decision, 2026-11-28):** `kneady/` is the product page for Kneady, a separate product made by Maquette. It uses Kneady's own brand look from the app: **Pixelify Sans** (pixel display) and **Atkinson Hyperlegible** (body). This exemption covers only `kneady/`.
+**Exception (user decision, 2026-11-28; name back to Bobro 2026-11-29):** `bobro/` is the product page for Bobro, a separate product made by Maquette. It uses Bobro's own brand look from the app: **Pixelify Sans** (pixel display) and **Atkinson Hyperlegible** (body). This exemption covers only `bobro/`.
 
 ## Banned pattern: monospace dot-separated "eyebrow" labels
 
