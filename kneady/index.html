@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kneady: a pixel kitten that lives on your Mac · by Maquette</title>
-<meta name="description" content="Kneady is a tiny pixel kitten for your Mac. It taps along while you type, grows up, and wants you to take breaks. Build yours and reserve it.">
-<meta property="og:title" content="Kneady: a pixel kitten that lives on your Mac">
-<meta property="og:description" content="It taps along while you type and grows up with you. Build yours and reserve it.">
+<title>Kneady: a pixel study buddy for your Mac · by Maquette</title>
+<meta name="description" content="Kneady is a pixel kitten that studies with you on your Mac. Focus sessions, word goals, exam countdowns and gentle nudges. It grows up when you do the work. Free, for Mac.">
+<meta property="og:title" content="Kneady: a pixel study buddy for your Mac">
+<meta property="og:description" content="A kitten that studies with you, keeps you focused and grows up when you do the work.">
 <meta property="og:image" content="https://maquette.ro/kneady/img/icon.png">
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -101,6 +101,21 @@
   .step p { margin: 0; color: var(--muted); }
   .lead { color: var(--muted); margin: -12px 0 18px; }
 
+  .session { position: absolute; top: 9%; right: 4%; background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+             font-size: clamp(9px, 1.6vw, 13px); padding: 2px 6px; }
+  .goal { display: block; font-size: clamp(8px, 1.4vw, 11px); margin: -4% 0 8px; color: var(--muted); font-weight: 500; }
+  .feats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .feat canvas { width: 50px; height: 40px; margin-bottom: 8px; }
+  .feat h3 { font-size: 20px; margin-bottom: 2px; }
+  .feat p { margin: 0; color: var(--muted); }
+  .hats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+  .hat { position: relative; background: #fff; border: 2px solid var(--ink); border-radius: 10px; padding: 10px 6px 8px; text-align: center; }
+  .hat canvas { width: 100%; height: auto; max-width: 88px; margin: 0 auto 6px; }
+  .hat b { display: block; font: 500 15px/1.15 "Pixelify Sans", monospace; }
+  .hat small { display: inline-block; margin-top: 4px; font-size: 12px; border-radius: 6px; padding: 1px 7px; border: 1.5px solid var(--ink); }
+  .hat small.free { background: #CDEFD6; }
+  .hat small.pack { background: var(--yellow); }
+
   footer { padding: 22px 0 40px; border-top: 2px dashed var(--line); font-size: 14px; color: var(--muted); }
   footer p { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; }
 
@@ -112,6 +127,8 @@
     .step h3 { align-self: end; }
     .step p { align-self: start; }
     .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .feats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 </style>
 </head>
@@ -122,7 +139,8 @@
       <div class="bezel">
         <div class="screen">
           <div class="menubar"></div><div class="notch"></div>
-          <div class="window" id="doc"><i></i><i style="width:80%"></i><i style="width:60%"></i></div>
+          <div class="session px" aria-hidden="true"><span id="timer">Focus 25:00</span></div>
+          <div class="window" id="doc"><b class="goal px" aria-hidden="true">Essay <span id="words">312</span> / 500 words</b><i></i><i style="width:80%"></i><i style="width:60%"></i></div>
           <div class="kitten-spot"><canvas id="hero-cat" width="132" height="138" role="img" aria-label="Your kitten"></canvas></div>
         </div>
       </div>
@@ -131,7 +149,7 @@
 
     <div>
       <h1>Kneady</h1>
-      <p class="tag">A pixel kitten that lives on your Mac and eats your typing.</p>
+      <p class="tag">A pixel kitten that studies with you. It keeps you focused, counts your words, and grows up when you do the work.</p>
 
       <div class="pick" role="group" aria-label="Build your kitten">
         <span id="l-body">Body</span><div class="row" id="opt-body" role="group" aria-labelledby="l-body"></div>
@@ -151,14 +169,14 @@
           <input id="email" type="email" name="email" required autocomplete="email" placeholder="Your email (try typing!)">
           <button class="btn" type="submit">Reserve my kitten</button>
         </form>
-        <p class="fine">Free · for Mac · coming soon. It notices <em>that</em> you type, never what.</p>
+        <p class="fine">Free · for Mac · coming soon. It counts <em>that</em> you type, never what.</p>
         <p class="msg err" id="reserve-err" role="alert" hidden>Please check your email address and try again.</p>
         <a class="btn alt coffee tip-link" href="[YOUR BUY ME A COFFEE LINK]" target="_blank" rel="noopener">Buy the kitten a coffee</a>
       </div>
 
       <div id="thanks" class="thanks" hidden tabindex="-1">
         <h2>Your kitten is reserved!</h2>
-        <p>One question: what should it do next? Pick up to 2.</p>
+        <p>One question: what should it learn next? Pick up to 2.</p>
         <div data-vote="after-reserve"></div>
         <a class="btn alt coffee tip-link" href="[YOUR BUY ME A COFFEE LINK]" target="_blank" rel="noopener">Buy the kitten a coffee</a>
       </div>
@@ -170,24 +188,45 @@
   <section aria-labelledby="how">
     <h2 class="section-title" id="how">How it works</h2>
     <div class="steps">
-      <div class="step"><canvas id="c-type" width="132" height="138" role="img" aria-label="The kitten tapping on its keyboard"></canvas>
-        <h3>You type</h3><p>It taps along and eats your typing.</p></div>
+      <div class="step"><canvas id="c-type" width="132" height="138" role="img" aria-label="The kitten tapping along on its keyboard"></canvas>
+        <h3>You study</h3><p>Start a session. It sits with you and taps along while you write.</p></div>
       <div class="step"><canvas id="c-grow" width="340" height="138" role="img" aria-label="The kitten growing from a baby to a grown-up with a hat"></canvas>
-        <h3>You care</h3><p>It grows up: bigger, a collar, then a hat.</p></div>
+        <h3>You hit your goals</h3><p>Every good study day, it grows: bigger, a collar, then a hat.</p></div>
       <div class="step"><canvas id="c-ghost" width="132" height="138" role="img" aria-label="The kitten as a little ghost with a halo"></canvas>
-        <h3>You forget it</h3><p>…and it slowly turns into a ghost.</p></div>
+        <h3>You skip it</h3><p>…and it slowly turns into a ghost. Three good days bring it back.</p></div>
     </div>
   </section>
 
+  <section aria-labelledby="helps">
+    <h2 class="section-title" id="helps">What it helps with</h2>
+    <div class="feats">
+      <div class="feat"><canvas data-icon="timer" width="10" height="8" aria-hidden="true"></canvas>
+        <h3>Focus sessions</h3><p>Set a goal, study in rounds, nap together on breaks. A recap at the end.</p></div>
+      <div class="feat"><canvas data-icon="cal" width="10" height="8" aria-hidden="true"></canvas>
+        <h3>Words and deadlines</h3><p>“Essay, 2,000 words, due Friday” becomes a small goal for each day.</p></div>
+      <div class="feat"><canvas data-icon="eyes" width="10" height="8" aria-hidden="true"></canvas>
+        <h3>Gentle nudges</h3><p>Drift to YouTube or TikTok mid-session and your kitten gives you a look.</p></div>
+      <div class="feat"><canvas data-icon="moon" width="10" height="8" aria-hidden="true"></canvas>
+        <h3>Breaks and bedtime</h3><p>Rest your eyes, drink water, and go to sleep before 2 a.m.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="wardrobe">
+    <h2 class="section-title" id="wardrobe">The wardrobe</h2>
+    <p class="lead">Kneady is free to study with. Your kitten picks one starter hat when it grows up. The rest come in small wardrobe packs, about the price of a coffee, and they keep Kneady going.</p>
+    <div class="hats" id="hats"></div>
+    <p class="fine">Packs are one-time purchases inside the app. No subscriptions, no ads.</p>
+  </section>
+
   <section aria-labelledby="next" id="vote-section">
-    <h2 class="section-title" id="next">What should Kneady do next?</h2>
+    <h2 class="section-title" id="next">What should Kneady learn next?</h2>
     <p class="lead">Pick up to 2. We build what most people want.</p>
     <div data-vote="page"></div>
   </section>
 </main>
 
 <footer class="wrap">
-  <p><span>Kneady is made by <a href="/">Maquette</a></span><span>Your typing stays yours: Kneady sees that you type, never what.</span>
+  <p><span>Kneady is made by <a href="/">Maquette</a></span><span>Your typing stays yours: Kneady counts that you type, never what.</span>
      <a class="tip-link" href="[YOUR BUY ME A COFFEE LINK]" target="_blank" rel="noopener">Buy the kitten a coffee</a></p>
 </footer>
 
@@ -265,6 +304,7 @@
     heroFrame = 'happy_' + nextPaw; nextPaw = nextPaw === 'left' ? 'right' : 'left'; drawHero();
     clearTimeout(resetTimer);
     resetTimer = setTimeout(() => { heroFrame = 'happy_rest'; drawHero(); }, 120);
+    const w = document.getElementById('words'); if (Math.random() < 0.4 && +w.textContent < 500) w.textContent = +w.textContent + 1;
     // the document in the little window fills up as you type
     const lines = doc.querySelectorAll('i'), typed = doc.querySelectorAll('i.typed').length;
     if (typed < lines.length) { if (Math.random() < 0.3) lines[typed].classList.add('typed'); }
@@ -303,7 +343,7 @@
     chipsFor(document.getElementById('opt-coat'), Object.entries(skin.coats).map(([c, v]) => [c, c, v.dark || v.fur]), (v) => v === kit.coat,
       (v) => { kit.coat = v; render(); }, true);
     document.getElementById('hat-name').textContent = HATS[kit.hat][1];
-    drawHero(); drawSteps();
+    drawHero(); drawSteps(); drawWardrobe();
   }
   document.getElementById('hat-prev').addEventListener('click', () => { kit.hat = (kit.hat + HATS.length - 1) % HATS.length; render(); });
   document.getElementById('hat-next').addEventListener('click', () => { kit.hat = (kit.hat + 1) % HATS.length; render(); });
@@ -335,14 +375,14 @@
   const IDEAS = [
     ['real', 'My real cat as Kneady', 'Send a photo, get its pixel twin',
       ['..........', '.XXXXXXXX.', '.XSSSSSSX.', '.XSYSSSSX.', '.XSSSSGSX.', '.XSSGGGGX.', '.XGGGGGGX.', '.XXXXXXXX.']],
-    ['cafe', 'Cat Café', "My friends' cats on my screen",
+    ['room', 'Study room', "My friends' kittens study with mine",
       ['...I.I....', '....I.I...', '.XXXXXXX..', '.XMMMMMXXX', '.XSSSSSX.X', '.XSSSSSXXX', '..XSSSX...', '..XXXXX...']],
-    ['draft', 'Draft Cat', 'Helps me finish my thesis or book',
+    ['quiz', 'Quiz Cat', 'Asks me my flashcards on breaks',
+      ['.XXXXXXXX.', '.XYYYYYYX.', '.XYXXXYYX.', '.XYYYXYYX.', '.XYYXYYYX.', '.XYYYYYYX.', '.XYYXYYYX.', '.XXXXXXXX.']],
+    ['coach', 'Essay coach', 'Gives feedback on my draft (AI)',
       ['.XXXXXXXX.', 'XXSSSSSSX.', '.XSLLLLSX.', 'XXSSSSSSX.', '.XSLLLSSX.', 'XXSSSSSSX.', '.XSLLLLSX.', '.XXXXXXXX.']],
-    ['hairball', 'Hairball', 'Stops me repeating myself to my AI',
-      ['..........', '...XXXX...', '..XAAAAX..', '.XAaAAaAX.', '.XAAaaAAX.', '.XaAAAAaX.', '..XAaaAX..', '...XXXX...']],
-    ['snitch', 'Snitch Cat', 'Checks if my AI agent is lying',
-      ['..........', '...XXXX...', '..XRRRRX..', '.XRSSRRRX.', '.XRRRRRRX.', 'XXXXXXXXXX', 'XYYYYYYYYX', 'XXXXXXXXXX']],
+    ['notes', 'Lecture Cat', 'Turns my PDFs into notes (AI)',
+      ['..XXXXXX..', '..XSSSSXX.', '..XSRRSSX.', '..XSSSSSX.', '..XSLLLSX.', '..XSSSSSX.', '..XSLLSSX.', '..XXXXXXX.']],
     ['other', 'Something else…', 'Tell us your idea',
       ['..XXXX....', '.X....X...', '......X...', '....XX....', '...X......', '..........', '...X......', '..........']],
   ];
@@ -400,6 +440,45 @@
     sync();
   }
   document.querySelectorAll('[data-vote]').forEach((h) => buildVote(h, h.dataset.vote));
+
+  // ---------- Feature icons ----------
+  const FEAT_ICONS = {
+    timer: ['....XX....', '..XXXXXX..', '.XSSXSSSX.', '.XSSXSSSX.', '.XSSXXXSX.', '.XSSSSSSX.', '..XXXXXX..', '..........'],
+    cal:   ['.X....X...', 'XXXXXXXXX.', 'XRRRRRRRX.', 'XSSSSSSSX.', 'XSXSXSXSX.', 'XSSSSSSSX.', 'XSXSYSXSX.', 'XXXXXXXXX.'],
+    eyes:  ['..........', '.XXX..XXX.', 'XSSSXXSSSX', 'XSXXSXSXXS', 'XSXXSXSXXS', 'XSSSXXSSSX', '.XXX..XXX.', '..........'],
+    moon:  ['...XXX....', '..XYYX..Y.', '.XYYX.....', '.XYYX...Y.', '.XYYX.....', '.XYYYX....', '..XYYYXXX.', '...XXXXX..'],
+  };
+  document.querySelectorAll('canvas[data-icon]').forEach((c) => {
+    const ctx = c.getContext('2d');
+    FEAT_ICONS[c.dataset.icon].forEach((row, y) => [...row].forEach((ch, x) => { if (ICON_COLORS[ch]) { ctx.fillStyle = ICON_COLORS[ch]; ctx.fillRect(x, y, 1, 1); } }));
+  });
+
+  // ---------- Wardrobe: free starter hats + pack hats, drawn on your kitten ----------
+  const STARTERS = ['cap', 'bard', 'bow', 'laurel', 'beanie'];
+  function drawWardrobe() {
+    const host = document.getElementById('hats');
+    if (!host.children.length) {
+      for (const [id, name] of HATS) {
+        if (!id) continue;
+        const d = document.createElement('div'); d.className = 'hat';
+        const c = document.createElement('canvas'); c.width = 88; c.height = 92; c.dataset.hat = id; c.setAttribute('aria-hidden', 'true');
+        const b = document.createElement('b'); b.textContent = name;
+        const t = document.createElement('small'); const free = STARTERS.includes(id);
+        t.className = free ? 'free' : 'pack'; t.textContent = free ? 'Free starter' : 'Wardrobe pack';
+        d.append(c, b, t); host.appendChild(d);
+      }
+      const d = document.createElement('div'); d.className = 'hat';
+      d.innerHTML = '<canvas width="88" height="92" data-hat="" aria-hidden="true"></canvas><b>Graduation cap, glasses, headphones…</b><small class="free">Earned by studying</small>';
+      host.appendChild(d);
+    }
+    host.querySelectorAll('canvas[data-hat]').forEach((c) => drawOne(c, { frame: 'idle_rest', collar: true, hat: c.dataset.hat }));
+  }
+
+  // ---------- Hero session timer (a demo, counts down for fun) ----------
+  let secs = 25 * 60;
+  setInterval(() => { secs = secs > 0 ? secs - 1 : 25 * 60;
+    document.getElementById('timer').textContent = 'Focus ' + String(Math.floor(secs / 60)).padStart(2, '0') + ':' + String(secs % 60).padStart(2, '0'); }, 1000);
+
 
   fetch('builder.json').then((r) => r.json()).then((d) => { DATA = d; render(); });
 </script>
