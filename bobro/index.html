@@ -132,13 +132,29 @@
   .feat canvas { width: 50px; height: 40px; margin-bottom: 8px; }
   .feat h3 { font-size: 20px; margin-bottom: 2px; }
   .feat p { margin: 0; color: var(--muted); }
-  .hats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
-  .hat { position: relative; background: #fff; border: 2px solid var(--ink); border-radius: 10px; padding: 10px 6px 8px; text-align: center; }
-  .hat canvas { width: 100%; height: auto; max-width: 88px; margin: 0 auto 6px; }
-  .hat b { display: block; font: 500 15px/1.15 "Pixelify Sans", monospace; }
-  .hat small { display: inline-block; margin-top: 4px; font-size: 12px; border-radius: 6px; padding: 1px 7px; border: 1.5px solid var(--ink); }
-  .hat small.free { background: #CDEFD6; }
-  .hat small.pack { background: var(--yellow); }
+  .rarities { display: grid; grid-template-columns: repeat(4, auto 1fr); gap: 6px 10px; align-items: center; font-size: 14px; color: var(--muted); margin: -4px 0 16px; }
+  .rar { font: 500 12px/1 "Pixelify Sans", monospace; text-transform: uppercase; letter-spacing: .06em; border: 1.5px solid var(--ink); border-radius: 6px; padding: 3px 6px; justify-self: start; color: var(--ink); }
+  .rar.common { background: #E3E5E9; } .rar.rare { background: #CFDDFA; } .rar.epic { background: #E3D6F7; } .rar.legendary { background: var(--yellow); }
+  .items { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+  .ward { background: #fff; border: 2px solid var(--ink); border-radius: 10px; padding: 8px 8px 10px; display: grid; gap: 4px; align-content: start; }
+  .ward canvas { width: 100%; height: auto; background: #F3F1F7; border-radius: 6px; margin-bottom: 2px; }
+  .ward b { font: 500 15px/1.15 "Pixelify Sans", monospace; }
+  .ward small { font-size: 12px; color: var(--muted); }
+  .ward.legendary { border: 3px solid transparent;
+    background: linear-gradient(#FFF5D6, #FFF5D6) padding-box, linear-gradient(110deg, #FFD34D, #FF7EB6, #9C7BE0, #4CC9F0, #7ED957, #FFD34D, #FF7EB6) border-box;
+    background-size: 100% 100%, 300% 100%; animation: holo 3.5s linear infinite; }
+  .ward.legendary canvas { background: #FFEFC2; }
+  @keyframes holo { to { background-position: 0 0, 300% 0; } }
+  .sub-title { font-size: clamp(22px, 3vw, 26px); margin: 30px 0 6px; }
+  .boxes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .box { background: #fff; border: 2px solid var(--ink); border-radius: 10px; padding: 12px; display: grid; gap: 4px; align-content: start; }
+  .box b { font: 500 18px/1.1 "Pixelify Sans", monospace; }
+  .box .price { font: 700 24px/1 "Pixelify Sans", monospace; }
+  .box small { font-size: 13px; color: var(--muted); }
+  .box p { margin: 4px 0 0; font-size: 13.5px; }
+  .box.gold { border: 3px solid transparent; background: linear-gradient(#FFF5D6, #FFF5D6) padding-box, linear-gradient(110deg, #FFD34D, #FF7EB6, #9C7BE0, #4CC9F0, #7ED957, #FFD34D, #FF7EB6) border-box; background-size: 100% 100%, 300% 100%; animation: holo 3.5s linear infinite; }
+  .box.founder { background: var(--wall); }
+  @media (prefers-reduced-motion: reduce) { .ward.legendary, .box.gold { animation: none; } }
 
   footer { padding: 22px 0 40px; border-top: 2px dashed var(--line); font-size: 14px; color: var(--muted); }
   footer p { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; }
@@ -154,7 +170,9 @@
     .step p { align-self: start; }
     .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .feats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .hats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .boxes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rarities { grid-template-columns: auto 1fr; }
   }
 </style>
 </head>
@@ -263,9 +281,26 @@
 
   <section aria-labelledby="wardrobe">
     <h2 class="section-title" id="wardrobe">The wardrobe</h2>
-    <p class="lead">Bobro is free to study with. Your kitten picks one starter hat when it grows up. The rest come in small wardrobe packs, about the price of a coffee, and they keep Bobro going.</p>
-    <div class="hats" id="hats"></div>
-    <p class="fine">Packs are one-time purchases inside the app. No subscriptions, no ads.</p>
+    <p class="lead">Bobro is free to study with. Dress your kitten in over 80 hats, glasses, scarves, coats and desk friends. Common items are earned by studying. The rest come in mystery boxes, and Legendaries shine and move.</p>
+    <div class="rarities" aria-label="Rarities">
+      <span class="rar common">Common</span><span>earned by studying</span>
+      <span class="rar rare">Rare</span><span>the usual box pull</span>
+      <span class="rar epic">Epic</span><span>rarer, most of them move</span>
+      <span class="rar legendary">Legendary</span><span>holo and animated, limited seasons</span>
+    </div>
+    <div class="items" id="items"></div>
+    <p class="fine">A sample of 12 items. 70 more in the full wardrobe.</p>
+
+    <h3 class="sub-title">Mystery boxes</h3>
+    <p class="lead">You always see the odds before you buy. You don't know which item is inside until you open it.</p>
+    <div class="boxes">
+      <div class="box"><b>Paper box</b><span class="price">$0.99</span><small>1 item</small><p>85% Rare · 14% Epic · 1% Legendary</p></div>
+      <div class="box"><b>Gift box</b><span class="price">$1.99</span><small>2 items</small><p>75% Rare · 22% Epic · 3% Legendary</p></div>
+      <div class="box"><b>Velvet box</b><span class="price">$2.99</span><small>3 items, at least 1 Epic</small><p>65% Rare · 30% Epic · 5% Legendary</p></div>
+      <div class="box gold"><b>Golden box</b><span class="price">$4.99</span><small>4 items, at least 1 Epic</small><p>50% Rare · 40% Epic · 10% Legendary</p></div>
+      <div class="box founder"><b>Founder bundle</b><span class="price">$9.99</span><small>Launch month only</small><p>Every Rare and Epic item at launch, plus one Legendary you choose. No luck involved.</p></div>
+    </div>
+    <p class="fine">Boxes are optional: studying alone grows your kitten and earns Common items. No subscriptions, no ads.</p>
   </section>
 
   <section aria-labelledby="next" id="vote-section">
@@ -506,26 +541,163 @@
     FEAT_ICONS[c.dataset.icon].forEach((row, y) => [...row].forEach((ch, x) => { if (ICON_COLORS[ch]) { ctx.fillStyle = ICON_COLORS[ch]; ctx.fillRect(x, y, 1, 1); } }));
   });
 
-  // ---------- Wardrobe: free starter hats + pack hats, drawn on your kitten ----------
-  const STARTERS = ['cap', 'bard', 'bow', 'laurel', 'beanie'];
-  function drawWardrobe() {
-    const host = document.getElementById('hats');
-    if (!host.children.length) {
-      for (const [id, name] of HATS) {
-        if (!id) continue;
-        const d = document.createElement('div'); d.className = 'hat';
-        const c = document.createElement('canvas'); c.width = 88; c.height = 92; c.dataset.hat = id; c.setAttribute('aria-hidden', 'true');
-        const b = document.createElement('b'); b.textContent = name;
-        const t = document.createElement('small'); const free = STARTERS.includes(id);
-        t.className = free ? 'free' : 'pack'; t.textContent = free ? 'Free starter' : 'Wardrobe pack';
-        d.append(c, b, t); host.appendChild(d);
-      }
-      const d = document.createElement('div'); d.className = 'hat';
-      d.innerHTML = '<canvas width="88" height="92" data-hat="" aria-hidden="true"></canvas><b>Graduation cap, glasses, headphones…</b><small class="free">Earned by studying</small>';
-      host.appendChild(d);
-    }
-    host.querySelectorAll('canvas[data-hat]').forEach((c) => drawOne(c, { frame: 'idle_rest', collar: true, hat: c.dataset.hat }));
+  // ---------- Wardrobe: a sample of the real catalogue (same pixel art as the app's wardrobe picker) ----------
+  // Items are drawn on a 30×23 grid: the tabby in columns 0–19 (or centred), desk props in 20–29.
+  const W = (() => {
+    const P = {
+  o: '#2A2320', S: '#FFFFFF', s: '#E6E1EE', a: '#C0C4CC', A: '#8C93A3', Y: '#FFD34D', E: '#D9A21E', R: '#E63946', r: '#A61B2E',
+  F: '#FF7EB6', f: '#D94F8C', n: '#F5A9B8', L: '#3A6FD8', l: '#1F3D85', C: '#4CC9F0', G: '#2E7D5B', g: '#6FAF3B', j: '#3E7A23',
+  B: '#8A5A2E', b: '#C98A4B', c: '#F3E3C3', W: '#5B3FA8', w: '#9C7BE0', i: '#D9CCF7', K: '#3D405B', k: '#76748A',
+  H: '#23232E', O: '#FF9F43', Z: '#7ED957', M: '#8FD3B6',
+  T: 'rgba(127,184,240,.45)', t: 'rgba(255,255,255,.75)', y: 'rgba(255,224,102,.45)'
+};
+
+    const ITEMS = [];
+    function it(id, name, slot, rarity, pack, x, y, rows, extra = {}) { ITEMS.push({ id, name, slot, rarity, pack, x, y, rows, ...extra }); }
+    function coat(id, name, rarity, pack, spec, extra = {}) { ITEMS.push({ id, name, slot: 'coat', rarity, pack, coat: spec, ...extra }); }
+    const shift = (rows, from, to, dx) => rows.map((r, i) => (i < from || i > to) ? r : dx < 0 ? r.slice(-dx) + '.'.repeat(-dx) : '.'.repeat(dx) + r.slice(0, r.length - dx));
+    const OWL = [
+  'B......B',
+  '.BBBBBB.',
+  'BSSBBSSB',
+  'BSHBBHSB',
+  'BBBYYBBB',
+  'BbcbbcbB',
+  'BbbbbbbB',
+  '.BbbbbB.',
+  '..Y..Y..',
+  'oLLLLLLo',
+  'oooooooo'];
+const LAVA = (b) => ['..oo..', '.oKKo.', ...b, '.oKKo.', 'oKKKKo', 'oKKKKo', 'oooooo'];
+const PROP_CAP = ['......o.....', '...oooooo...', '..oRRYYLLo..', '.oRRRYYLLLo.', 'oRRRRYYLLLLo', 'oRRRRYYLLLLo', 'oooooooooooo'];
+const EGG = ['..ooo..', '.oRRRo.', 'oRrRrRo', 'oRRrRRo', 'orRRRro', 'oRrRrRo', '.oRRRo.', 'BbBbBbB', 'bBbBbBb', '.BbBbB.'];
+
+it('reading-glasses', 'Reading glasses', 'face', 'common', 'starter', 5, 12, [
+  'oooo..oooo',
+  'o..oooo..o',
+  'o..o..o..o',
+  'oooo..oooo'], { how: 'Earned: your first study session' });
+it('party-hat', 'Party hat', 'hat', 'common', 'starter', 7, 1, [
+  '..YY..',
+  '..oo..',
+  '.oFLo.',
+  '.oLFo.',
+  'oFLFLo',
+  'oLFLFo',
+  'oFLFLo',
+  'oooooo'], { how: 'Earned: a 7-day streak' });
+it('pompom-beanie', 'Pompom beanie', 'hat', 'rare', 'cozy', 4, 3, [
+  '....oooo....',
+  '...occcco...',
+  '....occo....',
+  '..ooRRRRoo..',
+  '.oRRRRRRRRo.',
+  'oRRRRRRRRRRo',
+  'occcccccccco']);
+it('cool-shades', 'Cool shades', 'face', 'rare', 'lofi', 4, 12, [
+  'oooooooooooo',
+  'otHHHootHHHo',
+  '.oHHo..oHHo.']);
+it('chunky-scarf', 'Chunky knit scarf', 'neck', 'rare', 'cozy', 3, 16, [
+  '..oooooooooo..',
+  '.oOYOYOYOYOYo.',
+  'oOYOYOYOYOYOYo',
+  'oYOYOYOYOYOYOo',
+  '.oOYoooooooooo',
+  '.oYOo.........',
+  '.oooo.........'], { pal: { O: '#E0A526', Y: '#F5CC5C' } });
+it('globe', 'Globe', 'desk', 'rare', 'academia', 21, 13, [
+  '..oooo..',
+  '.oLLgLoE',
+  'oLggLLLE',
+  'oLLgggLE',
+  'oLLLggoE',
+  '.oLLLLoE',
+  '..oooo..',
+  '...EE...',
+  '..EEEE..',
+  '.EEEEEE.']);
+it('owl', 'Study owl', 'desk', 'epic', 'library', 21, 12, OWL, { anim: 'blinks',
+  frames: [OWL, OWL, OWL, OWL, OWL, [OWL[0], OWL[1], 'BBBBBBBB', 'BHHBBHHB', ...OWL.slice(4)]] });
+it('lava-lamp', 'Lava lamp', 'desk', 'epic', 'lofi', 22, 11, [], { anim: 'the blobs drift',
+  frames: [
+    LAVA(['.owwo.', '.oFwo.', 'owwwwo', 'owwFFo', 'oFwwwo', '.oFFo.']),
+    LAVA(['.oFwo.', '.owwo.', 'owFwwo', 'owwwFo', 'oFFwwo', '.owFo.']),
+    LAVA(['.owFo.', '.oFwo.', 'owwwwo', 'oFwwwo', 'owFFwo', '.oFwo.']),
+  ] });
+it('propeller', 'Propeller cap', 'hat', 'epic', 'lab', 4, 2, [], { anim: 'the propeller spins',
+  frames: [['..RRRRoLLLL.', ...PROP_CAP], ['....RRoLL...', ...PROP_CAP], ['......o.....', ...PROP_CAP], ['....LLoRR...', ...PROP_CAP]] });
+it('big-headphones', 'Big headphones', 'hat', 'epic', 'lofi', 1, 3, [
+  '.....oooooooo.....',
+  '....oKKKKKKKKo....',
+  '...oKo......oKo...',
+  '..oKo........oKo..',
+  '..oKo........oKo..',
+  'ooooo........ooooo',
+  'oKCKo........oKCKo',
+  'oKCKo........oKCKo',
+  'oKKKo........oKKKo',
+  'ooooo........ooooo'], { anim: 'bobs to the beat', dy: [0, 0, 1, 0] });
+coat('galaxy', 'Galaxy coat', 'legendary', 'fantasy', { pattern: 'galaxy' }, { how: 'Sold only in the first month after launch' });
+
+it('dragon-egg', 'Dragon egg', 'desk', 'legendary', 'fantasy', 22, 13, [], { anim: 'wobbles',
+  frames: [EGG, EGG, EGG, shift(EGG, 0, 6, -1), EGG, shift(EGG, 0, 6, 1), EGG, EGG],
+  pal: { R: '#3FA06B', r: '#1F6B45' }, how: 'Sold only in the first month after launch' });
+
+    const PATTERNS = {
+  galaxy: (x, y, dark, t) => { if (dark) return '#17183A';
+    const star = (x * 7 + y * 11) % 19 === 0, star2 = (x * 5 + y * 3) % 23 === 0;
+    if (star && (x + y + Math.floor(t / 2)) % 3 !== 0) return '#FFE066';
+    if (star2 && (x + Math.floor(t / 3)) % 2 === 0) return '#E8DEFF';
+    const neb = Math.sin((x + t * 0.35) / 2.6) + Math.cos((y - t * 0.2) / 2.2);
+    return neb > 1.25 ? '#5B3FA8' : neb > 0.8 ? '#3D3478' : '#2B2D5A'; },
+    };
+    function holoAt(x, y, t) {
+  const p = ((x + y * 0.6 - t * 0.9) % 15 + 15) % 15;
+  if (p >= 5) return null;
+  const a = 0.6 * (1 - Math.abs(p - 2.5) / 2.5);
+  return 'hsla(' + Math.round((x * 22 + y * 12 + t * 14) % 360) + ',95%,72%,' + a.toFixed(2) + ')';
+}
+
+    return { P, ITEMS, PATTERNS, holoAt };
+  })();
+  const RARITY_NAME = { common: 'Common', rare: 'Rare', epic: 'Epic', legendary: 'Legendary' };
+  const HOW = { common: 'Earned by studying', rare: 'Mystery box', epic: 'Mystery box', legendary: 'Limited season' };
+  let wtick = 0;
+  function wardScene(cv, item) {
+    const ctx = cv.getContext('2d'), px = Math.floor(cv.width / 30), skin = DATA.skins.tabby, base = skin.colors;
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    const desk = item.slot === 'desk', ox = desk ? 0 : 5, ft = Math.floor(wtick / 2), legend = item.rarity === 'legendary';
+    const coatName = kit.body === 'tabby' ? kit.coat : skin.defaultCoat, fur = skin.coats[coatName].fur, dark = skin.coats[coatName].dark || shade(fur, 0.78);
+    const rows = [...Array(DATA.headroom).fill('.'.repeat(skin.w)), ...skin.frames.idle_rest];
+    const put = (x, y, col, holo) => { ctx.fillStyle = col; ctx.fillRect(x * px, y * px, px, px);
+      if (holo) { const h = W.holoAt(x, y, wtick); if (h) { ctx.fillStyle = h; ctx.fillRect(x * px, y * px, px, px); } } };
+    rows.forEach((r, y) => { for (let x = 0; x < r.length; x++) { const ch = r[x]; if (ch === '.') continue;
+      const furPx = ch === '#' || ch === 'd';
+      const col = furPx ? (item.coat ? W.PATTERNS[item.coat.pattern](x, y, ch === 'd', wtick) : ch === '#' ? fur : dark) : base[ch];
+      if (col) put(ox + x, y, col, furPx && item.coat && legend); } });
+    const layer = (rr, gx, gy, pal, holo) => rr.forEach((r, y) => { for (let x = 0; x < r.length; x++) { const ch = r[x]; if (ch === '.' || !pal[ch]) continue; put(gx + x, gy + y, pal[ch], holo); } });
+    if (item.slot !== 'neck') layer(skin.layers.collar, ox, 0, base, false);
+    if (item.coat) return;
+    const rr = item.frames ? item.frames[ft % item.frames.length] : item.rows, dy = item.dy ? item.dy[ft % item.dy.length] : 0;
+    layer(rr, desk ? item.x : ox + item.x, item.y + dy, { ...W.P, ...(item.pal || {}) }, legend);
   }
+  const wardCanvases = [];
+  function drawWardrobe() {
+    const host = document.getElementById('items');
+    if (!host.children.length) {
+      for (const item of W.ITEMS) {
+        const d = document.createElement('div'); d.className = 'ward ' + item.rarity;
+        const c = document.createElement('canvas'); c.width = 150; c.height = 115; c.setAttribute('aria-hidden', 'true');
+        const r = document.createElement('span'); r.className = 'rar ' + item.rarity; r.textContent = RARITY_NAME[item.rarity];
+        const b = document.createElement('b'); b.textContent = item.name;
+        const s = document.createElement('small'); s.textContent = HOW[item.rarity];
+        d.append(c, r, b, s); host.appendChild(d); wardCanvases.push([c, item]);
+      }
+    }
+    wardCanvases.forEach(([c, item]) => wardScene(c, item));
+  }
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (!DATA) return; wtick++; wardCanvases.forEach(([c, item]) => wardScene(c, item)); }, 140);
 
   // ---------- Hero session timer (a demo, counts down for fun) ----------
   let secs = 25 * 60;
