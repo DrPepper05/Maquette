@@ -33,6 +33,13 @@
   .btn.alt { background: #fff; }
   .btn[disabled] { opacity: .6; cursor: default; transform: none; }
 
+  /* ---------- Maquette strip: Kneady lives under maquette.ro ---------- */
+  .studio { background: var(--ink); color: var(--paper); font-size: 14px; }
+  .studio .wrap { display: flex; gap: 8px; align-items: center; justify-content: space-between; min-height: 40px; flex-wrap: wrap; }
+  .studio a { color: var(--paper); text-decoration: none; }
+  .studio a:hover { text-decoration: underline; }
+  .studio .crumb span { opacity: .6; margin: 0 6px; }
+
   /* ---------- Hero ---------- */
   .hero { background: var(--wall); border-bottom: 3px solid var(--ink); }
   .hero-in { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 44px; align-items: center; padding: 44px 20px; }
@@ -133,6 +140,12 @@
 </style>
 </head>
 <body>
+<nav class="studio" aria-label="Maquette">
+  <div class="wrap">
+    <p class="crumb" style="margin:0"><a href="/">Maquette</a><span aria-hidden="true">/</span><b>Kneady</b></p>
+    <a href="/#work">More work by Maquette</a>
+  </div>
+</nav>
 <header class="hero">
   <div class="wrap hero-in">
     <div class="mac">

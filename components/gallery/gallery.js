@@ -8,6 +8,19 @@
  */
 var PROJECTS = [
   {
+    slug: 'kneady',
+    href: 'kneady/',
+    title: 'Kneady',
+    client: 'Maquette (own product)',
+    year: 2026,
+    category: 'Mac App · Own Product',
+    headline: 'A pixel kitten that studies with you on your Mac.',
+    story: 'Our own product: a native macOS study companion for students. A pixel-art kitten lives on the screen, runs focus sessions with you, counts the words you write without reading them, nudges you back when you drift to TikTok, and grows up when you do the work. Built in Swift with SpriteKit, every sprite drawn in code.',
+    palette: ['#2A2320', '#7E6FB0', '#FFD34D', '#15110F'],
+    lineColor: '#FFD34D',
+    tagline: 'A study buddy that grows with you.'
+  },
+  {
     slug: 'northwind',
     title: 'Northwind',
     client: 'Northwind Logistics',
@@ -496,7 +509,7 @@ void main(){
     metaDesc.textContent = p.headline;
     if (metaStory) metaStory.textContent = p.story;
     if (metaOpen) {
-      metaOpen.href = ((window.location.pathname.indexOf('/preview/') !== -1) ? '../' : '') + 'projects/' + p.slug + '/';
+      metaOpen.href = ((window.location.pathname.indexOf('/preview/') !== -1) ? '../' : '') + (p.href || ('projects/' + p.slug + '/'));
       metaOpen.style.color = lineCol;
     }
     if (countEl) countEl.textContent = pad(i + 1) + ' — ' + pad(N);
