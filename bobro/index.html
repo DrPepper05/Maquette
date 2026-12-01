@@ -124,6 +124,7 @@
   .step h3 { font-size: 22px; margin-bottom: 2px; }
   .step p { margin: 0; color: var(--muted); }
   .lead { color: var(--muted); margin: -12px 0 18px; }
+  .soon { display: inline-block; vertical-align: middle; font-size: 14px; font-weight: 500; background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px; padding: 2px 8px; margin-left: 6px; }
 
   .session { position: absolute; top: 9%; right: 4%; background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
              font-size: clamp(9px, 1.6vw, 13px); padding: 2px 6px; }
@@ -146,15 +147,7 @@
   .ward.legendary canvas { background: #FFEFC2; }
   @keyframes holo { to { background-position: 0 0, 300% 0; } }
   .sub-title { font-size: clamp(22px, 3vw, 26px); margin: 30px 0 6px; }
-  .boxes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
-  .box { background: #fff; border: 2px solid var(--ink); border-radius: 10px; padding: 12px; display: grid; gap: 4px; align-content: start; }
-  .box b { font: 500 18px/1.1 "Pixelify Sans", monospace; }
-  .box .price { font: 700 24px/1 "Pixelify Sans", monospace; }
-  .box small { font-size: 13px; color: var(--muted); }
-  .box p { margin: 4px 0 0; font-size: 13.5px; }
-  .box.gold { border: 3px solid transparent; background: linear-gradient(#FFF5D6, #FFF5D6) padding-box, linear-gradient(110deg, #FFD34D, #FF7EB6, #9C7BE0, #4CC9F0, #7ED957, #FFD34D, #FF7EB6) border-box; background-size: 100% 100%, 300% 100%; animation: holo 3.5s linear infinite; }
-  .box.founder { background: var(--wall); }
-  @media (prefers-reduced-motion: reduce) { .ward.legendary, .box.gold { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .ward.legendary { animation: none; } }
 
   footer { padding: 22px 0 40px; border-top: 2px dashed var(--line); font-size: 14px; color: var(--muted); }
   footer p { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; }
@@ -171,7 +164,6 @@
     .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .feats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .boxes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .rarities { grid-template-columns: auto 1fr; }
   }
 </style>
@@ -219,7 +211,7 @@
           <input id="email" type="email" name="email" required autocomplete="email" placeholder="Your email (try typing!)">
           <button class="btn" type="submit">Reserve my kitten</button>
         </form>
-        <p class="fine">Free · for Mac · coming soon. It counts <em>that</em> you type, never what.</p>
+        <p class="fine">Free · for Mac · coming soon.</p>
         <p class="msg err" id="reserve-err" role="alert" hidden>Please check your email address and try again.</p>
         <div class="support">
           <canvas class="cup" data-icon="coffee" width="10" height="8" aria-hidden="true"></canvas>
@@ -266,12 +258,27 @@
     </div>
   </section>
 
+  <section aria-labelledby="ai">
+    <h2 class="section-title" id="ai">Study smarter with AI <span class="soon px">coming soon</span></h2>
+    <p class="lead">Drop your notes, slides or PDFs on the kitten. It turns them into what you need for the exam.</p>
+    <div class="feats">
+      <div class="feat"><canvas data-icon="cards" width="10" height="8" aria-hidden="true"></canvas>
+        <h3>Flashcards</h3><p>Your notes become flashcards, and the kitten quizzes you on breaks.</p></div>
+      <div class="feat"><canvas data-icon="notes" width="10" height="8" aria-hidden="true"></canvas>
+        <h3>Summaries</h3><p>Long lectures and readings shrink to the key ideas, ready to revise.</p></div>
+      <div class="feat"><canvas data-icon="quiz" width="10" height="8" aria-hidden="true"></canvas>
+        <h3>Exam practice</h3><p>Practice questions from your own material, with more on the topics you miss.</p></div>
+      <div class="feat"><canvas data-icon="pen" width="10" height="8" aria-hidden="true"></canvas>
+        <h3>Writing coach</h3><p>Feedback on your draft and a nudge when you're stuck. It helps you write, it doesn't write for you.</p></div>
+    </div>
+  </section>
+
   <section aria-labelledby="help-title">
     <div class="help">
       <h2 id="help-title">Help the kitten reach your Mac</h2>
       <p>Bobro is built by one person, in spare hours. Your coffee pays for the things that stand between the kitten and the launch:</p>
       <div class="goes">
-        <div><canvas data-icon="seal" width="10" height="8" aria-hidden="true"></canvas><b>A trusted app</b><span>Apple's developer account ($99 a year), so your Mac opens Bobro without warnings.</span></div>
+        <div><canvas data-icon="seal" width="10" height="8" aria-hidden="true"></canvas><b>A trusted app</b><span>So your Mac opens Bobro without warnings, straight from the download.</span></div>
         <div><canvas data-icon="hat" width="10" height="8" aria-hidden="true"></canvas><b>More hats and art</b><span>New kittens, coats and wardrobe items, all drawn pixel by pixel.</span></div>
         <div><canvas data-icon="timer" width="10" height="8" aria-hidden="true"></canvas><b>Time to finish</b><span>Study sessions, deadlines and nudges, built and tested sooner.</span></div>
       </div>
@@ -281,26 +288,16 @@
 
   <section aria-labelledby="wardrobe">
     <h2 class="section-title" id="wardrobe">The wardrobe</h2>
-    <p class="lead">Bobro is free to study with. Dress your kitten in over 80 hats, glasses, scarves, coats and desk friends. Common items are earned by studying. The rest come in mystery boxes, and Legendaries shine and move.</p>
+    <p class="lead">Bobro is free to study with. Dress your kitten in over 80 hats, glasses, scarves, coats and desk friends. Common items are earned by studying. The rest you can unlock, and Legendaries shine and move.</p>
     <div class="rarities" aria-label="Rarities">
       <span class="rar common">Common</span><span>earned by studying</span>
-      <span class="rar rare">Rare</span><span>the usual box pull</span>
+      <span class="rar rare">Rare</span><span>unlockable</span>
       <span class="rar epic">Epic</span><span>rarer, most of them move</span>
       <span class="rar legendary">Legendary</span><span>holo and animated, limited seasons</span>
     </div>
     <div class="items" id="items"></div>
     <p class="fine">A sample of 12 items. 70 more in the full wardrobe.</p>
 
-    <h3 class="sub-title">Mystery boxes</h3>
-    <p class="lead">You always see the odds before you buy. You don't know which item is inside until you open it.</p>
-    <div class="boxes">
-      <div class="box"><b>Paper box</b><span class="price">$0.99</span><small>1 item</small><p>85% Rare · 14% Epic · 1% Legendary</p></div>
-      <div class="box"><b>Gift box</b><span class="price">$1.99</span><small>2 items</small><p>75% Rare · 22% Epic · 3% Legendary</p></div>
-      <div class="box"><b>Velvet box</b><span class="price">$2.99</span><small>3 items, at least 1 Epic</small><p>65% Rare · 30% Epic · 5% Legendary</p></div>
-      <div class="box gold"><b>Golden box</b><span class="price">$4.99</span><small>4 items, at least 1 Epic</small><p>50% Rare · 40% Epic · 10% Legendary</p></div>
-      <div class="box founder"><b>Founder bundle</b><span class="price">$9.99</span><small>Launch month only</small><p>Every Rare and Epic item at launch, plus one Legendary you choose. No luck involved.</p></div>
-    </div>
-    <p class="fine">Boxes are optional: studying alone grows your kitten and earns Common items. No subscriptions, no ads.</p>
   </section>
 
   <section aria-labelledby="next" id="vote-section">
@@ -311,8 +308,7 @@
 </main>
 
 <footer class="wrap">
-  <p><span>Bobro is made by <a href="/">Maquette</a></span><span>Your typing stays yours: Bobro counts that you type, never what.</span>
-     <a class="tip-link" href="https://buymeacoffee.com/bobro" target="_blank" rel="noopener">Buy the kitten a coffee</a></p>
+  <p><span>Bobro is made by <a href="/">Maquette</a></span><a class="tip-link" href="https://buymeacoffee.com/bobro" target="_blank" rel="noopener">Buy the kitten a coffee</a></p>
 </footer>
 
 <script>
@@ -454,7 +450,7 @@
     } finally { btn.disabled = false; }
   });
 
-  // ---------- Vote: five ideas, pick up to 2, or write your own ----------
+  // ---------- Vote: a few ideas, pick up to 2, or write your own ----------
   const ICON_COLORS = { X: '#2A2320', S: '#FFFFFF', Y: '#FFD34D', G: '#7ED957', I: '#B9BED9', M: '#8FD3B6', L: '#8FA6FF',
                         R: '#E63946', A: '#C98A4B', a: '#8A5A2E' };
   const IDEAS = [
@@ -462,12 +458,6 @@
       ['..........', '.XXXXXXXX.', '.XSSSSSSX.', '.XSYSSSSX.', '.XSSSSGSX.', '.XSSGGGGX.', '.XGGGGGGX.', '.XXXXXXXX.']],
     ['room', 'Study room', "My friends' kittens study with mine",
       ['...I.I....', '....I.I...', '.XXXXXXX..', '.XMMMMMXXX', '.XSSSSSX.X', '.XSSSSSXXX', '..XSSSX...', '..XXXXX...']],
-    ['quiz', 'Quiz Cat', 'Asks me my flashcards on breaks',
-      ['.XXXXXXXX.', '.XYYYYYYX.', '.XYXXXYYX.', '.XYYYXYYX.', '.XYYXYYYX.', '.XYYYYYYX.', '.XYYXYYYX.', '.XXXXXXXX.']],
-    ['coach', 'Essay coach', 'Gives feedback on my draft (AI)',
-      ['.XXXXXXXX.', 'XXSSSSSSX.', '.XSLLLLSX.', 'XXSSSSSSX.', '.XSLLLSSX.', 'XXSSSSSSX.', '.XSLLLLSX.', '.XXXXXXXX.']],
-    ['notes', 'Lecture Cat', 'Turns my PDFs into notes (AI)',
-      ['..XXXXXX..', '..XSSSSXX.', '..XSRRSSX.', '..XSSSSSX.', '..XSLLLSX.', '..XSSSSSX.', '..XSLLSSX.', '..XXXXXXX.']],
     ['other', 'Something else…', 'Tell us your idea',
       ['..XXXX....', '.X....X...', '......X...', '....XX....', '...X......', '..........', '...X......', '..........']],
   ];
@@ -534,6 +524,10 @@
     coffee: ['..I.I.....', '...I.I....', 'XXXXXXXX..', 'XAAAAAAXXX', 'XSSSSSSX.X', 'XSSSSSSXXX', '.XSSSSX...', '..XXXX....'],
     hat:   ['..........', '....XX....', '...XLLX...', '..XLLLLX..', '..XLLLLX..', 'XXXXXXXXXX', 'XLLLLLLLLX', 'XXXXXXXXXX'],
     seal:  ['.XXXXXXXX.', '.XGGGGGGX.', '.XGGGGGSX.', '.XGGGGSGX.', '.XSGGSGGX.', '.XGSSGGGX.', '..XGGGGX..', '...XXXX...'],
+    cards: ['..XXXXXXX.', '..XYYYYYX.', 'XXXXXXXYX.', 'XSSSSSXYX.', 'XSXXXSXYX.', 'XSSSSSXXX.', 'XSXXSSX...', 'XXXXXXX...'],
+    notes: ['XXXXXXX...', 'XSSSSSXX..', 'XSRRRSSSX.', 'XSSSSSSSX.', 'XSLLLLLSX.', 'XSLLLSSSX.', 'XSSSSSSSX.', 'XXXXXXXXX.'],
+    quiz:  ['.XXXXXXXX.', '.XGSSSSSX.', '.XSSXXSSX.', '.XSSSSXSX.', '.XSSSXSSX.', '.XSSSSSSX.', '.XSSSXSSX.', '.XXXXXXXX.'],
+    pen:   ['.......XX.', '......XRRX', '.....XYYX.', '....XYYX..', '...XYYX...', '..XAAX....', '..XaX.....', '..X.......'],
     moon:  ['...XXX....', '..XYYX..Y.', '.XYYX.....', '.XYYX...Y.', '.XYYX.....', '.XYYYX....', '..XYYYXXX.', '...XXXXX..'],
   };
   document.querySelectorAll('canvas[data-icon]').forEach((c) => {
@@ -662,7 +656,7 @@ it('dragon-egg', 'Dragon egg', 'desk', 'legendary', 'fantasy', 22, 13, [], { ani
     return { P, ITEMS, PATTERNS, holoAt };
   })();
   const RARITY_NAME = { common: 'Common', rare: 'Rare', epic: 'Epic', legendary: 'Legendary' };
-  const HOW = { common: 'Earned by studying', rare: 'Mystery box', epic: 'Mystery box', legendary: 'Limited season' };
+  const HOW = { common: 'Earned by studying', rare: 'Unlockable', epic: 'Unlockable', legendary: 'Limited season' };
   let wtick = 0;
   function wardScene(cv, item) {
     const ctx = cv.getContext('2d'), px = Math.floor(cv.width / 30), skin = DATA.skins.tabby, base = skin.colors;
