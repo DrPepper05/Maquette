@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corset — 27. Duesette</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Gilda+Display&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="main">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Acasă</a> / <a href="index.html#colectie">Corsete</a> / <span id="crumb-name"></span></nav>
+
+      <div class="pdp">
+        <div class="gallery">
+          <div class="thumbs" id="thumbs" aria-label="Imagini produs"></div>
+          <div class="main-img"><img id="main-img" src="" alt=""></div>
+        </div>
+
+        <form class="buy" id="buy" novalidate>
+          <h1 id="p-name"></h1>
+          <p class="neck" id="p-neck"></p>
+          <p class="price"><span id="p-price"></span><small>TVA inclus</small></p>
+          <p class="blurb" id="p-blurb"></p>
+
+          <fieldset class="field">
+            <legend>Culoare <span id="p-color"></span></legend>
+            <div class="swatches" id="swatches"></div>
+          </fieldset>
+
+          <fieldset class="field" id="size-field">
+            <legend>Mărime <button type="button" class="link-btn" id="open-guide">Ghid de mărimi</button></legend>
+            <div class="sizes" id="sizes"></div>
+          </fieldset>
+
+          <div class="mtm" id="mtm">
+            <label class="toggle">
+              <input type="checkbox" id="mtm-toggle">
+              <span>Croiește-l pe măsurile mele<small>Fără cost în plus. Gata în 7–10 zile lucrătoare.</small></span>
+            </label>
+            <div class="measures">
+              <label>Bust (cm)<input type="number" inputmode="decimal" min="60" max="150" name="bust" placeholder="88"></label>
+              <label>Sub bust (cm)<input type="number" inputmode="decimal" min="55" max="140" name="underbust" placeholder="74"></label>
+              <label>Talie (cm)<input type="number" inputmode="decimal" min="50" max="140" name="waist" placeholder="66"></label>
+            </div>
+          </div>
+
+          <div class="add-row">
+            <button type="submit" class="btn btn-solid" id="add-btn">Adaugă în coș</button>
+          </div>
+          <p class="form-msg" id="form-msg" role="status"></p>
+
+          <div class="details">
+            <details open>
+              <summary>Detalii</summary>
+              <div class="body"><ul id="p-details"></ul></div>
+            </details>
+            <details>
+              <summary>Material și întreținere</summary>
+              <div class="body"><ul>
+                <li>Exterior: tafta / satin elastic, căptușeală din bumbac</li>
+                <li>Balene flexibile din oțel spiralat</li>
+                <li>Curățare chimică sau spălare delicată de mână, la 30°</li>
+                <li>Se păstrează întins, nu împăturit</li>
+              </ul></div>
+            </details>
+            <details>
+              <summary>Livrare și retur</summary>
+              <div class="body"><ul>
+                <li>Mărimi standard: livrare în 2–5 zile lucrătoare</li>
+                <li>Pe măsură: 7–10 zile lucrătoare pentru croit, apoi livrare</li>
+                <li>Livrare gratuită peste 400 lei, altfel 19 lei</li>
+                <li>Retur în 14 zile pentru mărimile standard</li>
+              </ul></div>
+            </details>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <section class="section related" aria-labelledby="rel-h">
+      <div class="wrap">
+        <div class="section-head"><h2 id="rel-h">Poate îți place și</h2></div>
+        <div class="grid" id="related"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="guide" aria-labelledby="guide-h">
+    <button class="dialog-close" type="button" aria-label="Închide ghidul" onclick="this.closest('dialog').close()">×</button>
+    <h2 id="guide-h">Ghid de mărimi</h2>
+    <p>Măsoară-te în lenjerie, cu metrul lipit de corp dar fără să strângi. Dacă ești între două mărimi, alege-o pe cea mai mare.</p>
+    <table>
+      <thead><tr><th>Mărime</th><th>Bust</th><th>Sub bust</th><th>Talie</th></tr></thead>
+      <tbody>
+        <tr><td>XS</td><td>78–82</td><td>66–69</td><td>58–62</td></tr>
+        <tr><td>S</td><td>83–87</td><td>70–73</td><td>63–67</td></tr>
+        <tr><td>M</td><td>88–92</td><td>74–77</td><td>68–72</td></tr>
+        <tr><td>L</td><td>93–98</td><td>78–82</td><td>73–78</td></tr>
+        <tr><td>XL</td><td>99–105</td><td>83–88</td><td>79–85</td></tr>
+      </tbody>
+    </table>
+  </dialog>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const id = new URLSearchParams(location.search).get("id") || "dama-bianca";
+    const p = PRODUCTS.find((x) => x.id === id) || PRODUCTS[0];
+    const $ = (s) => document.getElementById(s);
+
+    document.title = `${p.name}, corset ${p.color.toLowerCase()} — 27. Duesette`;
+    $("crumb-name").textContent = p.name;
+    $("p-name").textContent = p.name;
+    $("p-neck").textContent = p.neckline;
+    $("p-price").textContent = formatLei(p.price);
+    $("p-blurb").textContent = p.blurb;
+    $("p-color").textContent = p.color;
+    $("p-details").innerHTML = [p.neckline, "Fără bretele, se închide cu fermoar ascuns la spate", "Balene cusute în fiecare cusătură", "Cusut manual în atelierul 27. Duesette"]
+      .map((d) => `<li>${d}</li>`).join("");
+
+    // Gallery
+    const imgs = p.gallery || [p.img, ...(p.family === "alb" ? ["assets/img/look-front.jpg"] : [])];
+    const main = $("main-img");
+    const show = (i) => {
+      main.src = imgs[i];
+      main.alt = `Corset ${p.name}, imaginea ${i + 1} din ${imgs.length}`;
+      $("thumbs").querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-current", i === j));
+    };
+    $("thumbs").innerHTML = imgs.length > 1
+      ? imgs.map((src, i) => `<button type="button" aria-label="Imaginea ${i + 1}"><img src="${src}" alt=""></button>`).join("")
+      : "";
+    $("thumbs").querySelectorAll("button").forEach((b, i) => b.addEventListener("click", () => show(i)));
+    if (imgs.length < 2) document.querySelector(".gallery").style.gridTemplateColumns = "1fr";
+    show(0);
+
+    // Colours: each colourway is its own product
+    $("swatches").innerHTML = PRODUCTS.map((x) =>
+      `<a href="product.html?id=${x.id}" style="background:${x.swatch}" title="${x.name}, ${x.color}" aria-label="${x.name}, ${x.color}" ${x.id === p.id ? 'aria-current="page"' : ""}></a>`
+    ).join("");
+
+    // Sizes
+    $("sizes").innerHTML = SIZES.map((s) => `<label class="size"><input type="radio" name="size" value="${s}">${s}</label>`).join("");
+
+    // Made to measure
+    const mtm = $("mtm"), toggle = $("mtm-toggle"), sizeField = $("size-field");
+    toggle.addEventListener("change", () => {
+      mtm.classList.toggle("on", toggle.checked);
+      sizeField.disabled = toggle.checked;
+      sizeField.style.opacity = toggle.checked ? 0.4 : 1;
+    });
+
+    // Add to bag
+    const msg = $("form-msg");
+    $("buy").addEventListener("submit", (e) => {
+      e.preventDefault();
+      msg.className = "form-msg";
+      const f = e.target;
+      let size;
+      if (toggle.checked) {
+        const [b, u, w] = ["bust", "underbust", "waist"].map((n) => f.elements[n]);
+        const missing = [b, u, w].find((el) => !el.value || !el.checkValidity());
+        if (missing) { msg.textContent = "Completează bustul, sub bustul și talia în centimetri."; missing.focus(); return; }
+        size = `Pe măsură ${b.value}/${u.value}/${w.value}`;
+      } else {
+        size = f.elements.size.value;
+        if (!size) { msg.textContent = "Alege o mărime sau bifează croiala pe măsură."; f.querySelector('[name="size"]').focus(); return; }
+      }
+      Bag.add(p.id, size);
+      msg.classList.add("ok");
+      msg.textContent = `${p.name} (${size}) a fost adăugat în coș.`;
+    });
+
+    $("open-guide").addEventListener("click", () => $("guide").showModal());
+    $("guide").addEventListener("click", (e) => { if (e.target.id === "guide") e.target.close(); });
+
+    // Related: same family first, then others
+    const rel = PRODUCTS.filter((x) => x.id !== p.id).sort((a, b) => (b.family === p.family) - (a.family === p.family)).slice(0, 4);
+    $("related").innerHTML = rel.map(cardHTML).join("");
+  </script>
+</body>
+</html>

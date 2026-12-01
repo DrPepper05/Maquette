@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>27. Duesette — Corsete structurate, croite la comandă</title>
+  <meta name="description" content="Corsete structurate în mărimi XS–XL sau croite pe măsurile tale. Livrare în toată România.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Gilda+Display&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <svg class="neckline" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+        <path pathLength="1" d="M-20 70 C 260 70 470 18 640 34 L 720 200 L 800 34 C 970 18 1180 70 1460 70"/>
+      </svg>
+      <div class="wrap">
+        <div class="hero-copy">
+          <h1>Corsetul care îți desenează silueta</h1>
+          <p class="hero-lede">Corsete structurate, în mărimea ta sau croite pe măsurile tale. Fiecare piesă e cusută la comandă.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-solid" href="#colectie">Descoperă colecția</a>
+            <a class="btn btn-ghost" href="#pe-masura">Comandă pe măsuri</a>
+          </div>
+          <p class="hero-note">Prețuri de la 309 lei · Livrare în toată țara</p>
+        </div>
+        <div class="hero-photos">
+          <img class="p-side" src="assets/img/look-side.jpg" alt="Corsetul Dama Bianca văzut din profil, purtat cu o fustă albă cu slit">
+          <a class="p-main" href="product.html?id=dama-bianca">
+            <img src="assets/img/look-front.jpg" alt="Corsetul Dama Bianca din satin alb, cu decolteu cu crestătură în V" fetchpriority="high">
+            <span class="photo-tag"><span>Dama Bianca</span><span>389 lei</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Promises -->
+    <section class="promises" aria-label="Ce primești">
+      <ul class="wrap">
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 20 20 4M8 20l12-12M4 16 16 4"/></svg><span><strong>Cusute la comandă</strong>, nu din stoc</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 9h18v6H3zM7 9v3M11 9v3M15 9v3M19 9v3"/></svg><span><strong>Croială pe măsuri</strong>, la același preț</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.5"/><circle cx="17" cy="17.5" r="1.5"/></svg><span><strong>Plata la livrare</strong> sau cu cardul</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4"/></svg><span><strong>Retur în 14 zile</strong> la mărimile standard</span></li>
+      </ul>
+    </section>
+
+    <!-- Collection, filtered by neckline -->
+    <section class="section" id="colectie" aria-labelledby="colectie-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="colectie-h">Alege după decolteu</h2>
+          <p>Decolteul schimbă tot: cât de lung pare gâtul, cum cade lumina pe umeri, ce bijuterii porți.</p>
+        </div>
+
+        <div class="necks" role="group" aria-label="Filtrează după decolteu">
+          <button class="neck-opt" data-neck="all" aria-pressed="true">
+            <svg viewBox="0 0 120 70" aria-hidden="true"><path class="body" d="M10 24 L22 66 H98 L110 24"/><path class="cut" d="M10 24 C35 22 48 14 56 16 L60 36 L64 16 C72 14 85 22 110 24"/><path class="cut ghost" d="M10 30 C25 12 50 10 60 30 C70 10 95 12 110 30"/></svg>
+            <span class="nm">Toate</span><span class="ct" data-count="all"></span>
+          </button>
+          <button class="neck-opt" data-neck="v" aria-pressed="false">
+            <svg viewBox="0 0 120 70" aria-hidden="true"><path class="body" d="M10 22 L22 66 H98 L110 22"/><path class="cut" d="M10 22 C35 20 48 12 56 14 L60 40 L64 14 C72 12 85 20 110 22"/></svg>
+            <span class="nm">Crestătură în V</span><span class="ct" data-count="v"></span>
+          </button>
+          <button class="neck-opt" data-neck="inima" aria-pressed="false">
+            <svg viewBox="0 0 120 70" aria-hidden="true"><path class="body" d="M10 30 L22 66 H98 L110 30"/><path class="cut" d="M10 30 C22 10 50 8 60 32 C70 8 98 10 110 30"/></svg>
+            <span class="nm">În inimă</span><span class="ct" data-count="inima"></span>
+          </button>
+          <button class="neck-opt" data-neck="drept" aria-pressed="false">
+            <svg viewBox="0 0 120 70" aria-hidden="true"><path class="body" d="M14 22 L22 66 H98 L106 22"/><path class="cut" d="M14 22 C45 18 75 18 106 22"/></svg>
+            <span class="nm">Drept</span><span class="ct" data-count="drept"></span>
+          </button>
+          <button class="neck-opt" data-neck="balconette" aria-pressed="false">
+            <svg viewBox="0 0 120 70" aria-hidden="true"><path class="body" d="M10 30 L22 66 H98 L110 30"/><path class="cut" d="M10 30 Q32 6 58 28 L60 30 L62 28 Q88 6 110 30"/></svg>
+            <span class="nm">Balconette</span><span class="ct" data-count="balconette"></span>
+          </button>
+        </div>
+
+        <div class="grid" id="grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Lookbook -->
+    <section class="section look" id="lookbook" aria-labelledby="look-h">
+      <div class="wrap">
+        <div class="look-img"><img src="assets/img/look-side.jpg" alt="Dama Bianca purtat cu o fustă lungă din satin cu slit înalt" loading="lazy"></div>
+        <div class="copy">
+          <h2 id="look-h">Dama Bianca</h2>
+          <p>Satin alb și un decolteu cu margini ridicate, ca o sculptură. Pentru ședința foto l-am purtat cu o fustă lungă cu slit și o brățară aurie, nimic în plus.</p>
+          <p>Merge la fel de bine cu un jeans drept și un sacou supradimensionat.</p>
+          <p class="look-price">389 lei</p>
+          <a class="btn btn-solid" href="product.html?id=dama-bianca">Descoperă Dama Bianca</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Made to measure -->
+    <section class="section atelier" id="pe-masura" aria-labelledby="atelier-h">
+      <div class="wrap">
+        <div class="intro">
+          <h2 id="atelier-h">Croit pe măsurile tale</h2>
+          <p>Un corset arată bine doar când urmează exact linia corpului. Dacă nu te regăsești în mărimile standard, ni le trimiți pe ale tale și îl croim de la zero. Prețul rămâne același.</p>
+          <a class="btn" href="product.html?id=notte">Alege un model</a>
+        </div>
+        <ol class="steps">
+          <li><div><h3>Îți iei măsurile</h3><p>Bust, sub bust și talie. Ghidul de mărimi îți arată exact unde să pui metrul.</p></div></li>
+          <li><div><h3>Alegi modelul</h3><p>Orice corset din colecție, în culoarea preferată.</p></div></li>
+          <li><div><h3>Noi îl croim</h3><p>În 7–10 zile lucrătoare. Primești o fotografie înainte să-l trimitem.</p></div></li>
+          <li><div><h3>Îl primești acasă</h3><p>Prin curier, cu plata la livrare sau cu cardul.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq" aria-labelledby="faq-h">
+      <div class="wrap">
+        <h2 id="faq-h">Întrebări frecvente</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Cum îmi aleg mărimea?</summary>
+            <p>Măsoară-ți bustul, zona de sub bust și talia, apoi compară-le cu ghidul de mărimi de pe pagina fiecărui produs. Dacă ești între două mărimi, alege-o pe cea mai mare sau scrie-ne și te ajutăm.</p>
+          </details>
+          <details>
+            <summary>Pot să-l port o zi întreagă?</summary>
+            <p>Da. Balenele flexibile urmează forma corpului fără să te strângă, așa că poți sta jos, dansa și mânca liniștită.</p>
+          </details>
+          <details>
+            <summary>Ce se întâmplă dacă nu mi se potrivește?</summary>
+            <p>Corsetele în mărime standard se pot returna în 14 zile. Pe cele croite pe măsuri nu le putem relua, dar le ajustăm gratuit dacă e nevoie.</p>
+          </details>
+          <details>
+            <summary>În cât timp ajunge comanda?</summary>
+            <p>Mărimile standard pleacă în 2–5 zile lucrătoare. Pentru croiala pe măsuri, mai adaugă 7–10 zile lucrătoare.</p>
+          </details>
+          <details>
+            <summary>Cum îl întrețin?</summary>
+            <p>Curățătorie chimică sau spălare delicată de mână, la 30°. Păstrează-l întins sau pe umeraș, niciodată împăturit.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Instagram -->
+    <section class="section insta" aria-labelledby="insta-h">
+      <div class="wrap">
+        <h2 id="insta-h">Vezi-le purtate</h2>
+        <p>Pe Instagram publicăm fiecare model nou și fotografiile trimise de cliente.</p>
+        <a class="btn btn-ghost" href="https://instagram.com/27.duesette" target="_blank" rel="noopener">Urmărește @27.duesette</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const items = PRODUCTS.filter((p) => p.id !== "dama-bianca");
+    const grid = document.getElementById("grid");
+    grid.innerHTML = items.map(cardHTML).join("");
+    const cards = [...grid.querySelectorAll(".card")];
+    cards.forEach((c, i) => (c.dataset.neck = items[i].neck));
+
+    document.querySelectorAll("[data-count]").forEach((el) => {
+      const k = el.dataset.count;
+      el.textContent = k === "all" ? items.length : items.filter((p) => p.neck === k).length;
+    });
+
+    document.querySelectorAll(".neck-opt").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const k = btn.dataset.neck;
+        document.querySelectorAll(".neck-opt").forEach((b) => b.setAttribute("aria-pressed", b === btn));
+        cards.forEach((c) => (c.hidden = k !== "all" && c.dataset.neck !== k));
+        grid.classList.toggle("filtered", k !== "all");
+      })
+    );
+  </script>
+</body>
+</html>

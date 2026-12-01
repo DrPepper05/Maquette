@@ -67,7 +67,7 @@ const cpOptions = {
   filter: (src) => !src.includes('node_modules') && !src.includes('.DS_Store')
 };
 
-for (const dir of ['assets', 'components', 'styles', 'showcase', 'preview', 'furniture', 'projects', 'bobro']) {
+for (const dir of ['assets', 'components', 'styles', 'showcase', 'preview', 'furniture', 'projects', 'bobro', '27duesette']) {
   const srcPath = join(root, dir);
   if (existsSync(srcPath)) {
     cpSync(srcPath, join(distDir, dir), cpOptions);
