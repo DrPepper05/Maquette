@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rockridge: portbagaje de pavilion pentru off-road · concept by Maquette</title>
+<meta name="description" content="Platforme de pavilion din oțel tăiat cu laser, proiectate și fabricate în România pentru Hilux, Land Cruiser, Pathfinder, Discovery 2, Amarok, Transporter T3 și Ranger Raptor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Big+Shoulders+Display:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="assets/logo-negru.png">
+</head>
+<body>
+<a class="skip" href="#continut">Sari la conținut</a>
+
+<nav class="studio" aria-label="Maquette">
+  <p class="crumb"><a href="/">Maquette</a><span aria-hidden="true">/</span><b>Rockridge</b> <span class="studio__note">Concept design. Prices and details are placeholders.</span></p>
+  <a href="/#work">More work by Maquette</a>
+</nav>
+
+<header class="bar">
+  <div class="bar__in">
+    <a href="#" class="brand" aria-label="Rockridge, pagina principală">
+      <img src="assets/logo-negru.png" alt="" width="116" height="70">
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#platforme">Platforme</a>
+      <a href="#accesorii">Accesorii</a>
+      <a href="#materiale">Materiale</a>
+      <a href="#montaj">Montaj</a>
+      <a href="#intrebari">Livrare</a>
+    </nav>
+    <button class="cart-btn" type="button" data-open-cart aria-label="Deschide coșul">
+      Coș <span class="cart-btn__n" data-cart-count>0</span>
+    </button>
+  </div>
+</header>
+
+<main id="continut">
+
+<section class="hero">
+  <div class="hero__text">
+    <h1>Platforme de pavilion pentru drumul de după asfalt.</h1>
+    <p class="hero__lede">Tablă de oțel tăiată cu laser, vopsită în câmp electrostatic și prinsă cu șuruburi inox. Proiectate și fabricate în România, pe măsură pentru șapte modele 4×4.</p>
+
+    <form class="picker" data-picker>
+      <label for="picker-model">Ce mașină ai?</label>
+      <div class="picker__row">
+        <select id="picker-model" name="model" required>
+          <option value="">Alege modelul</option>
+        </select>
+        <button class="btn btn--red" type="submit">Vezi platforma</button>
+      </div>
+    </form>
+  </div>
+  <figure class="hero__photo">
+    <img src="assets/hilux-padure.jpg" alt="Toyota Hilux roșu cu platformă Rockridge, bară LED și canistre, pe un drum de munte" width="822" height="956">
+  </figure>
+</section>
+
+<section class="models" id="platforme" aria-labelledby="h-platforme">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="h-platforme">Platforme pe model</h2>
+      <p>Fiecare platformă se prinde în punctele originale de pe pavilion. Fără găurit, fără adaptoare universale.</p>
+    </div>
+    <div class="chips" role="group" aria-label="Filtrează după model" data-chips></div>
+    <div class="grid" data-grid aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="accessories" id="accesorii" aria-labelledby="h-accesorii">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="h-accesorii">Accesorii</h2>
+      <p>Se prind în fantele laterale ale oricărei platforme Rockridge, pe toate modelele.</p>
+    </div>
+    <div class="acc-list" data-acc></div>
+  </div>
+</section>
+
+<section class="materials" id="materiale" aria-labelledby="h-materiale">
+  <figure class="materials__img">
+    <img src="assets/detaliu-logo.jpg" alt="Detaliu randat al plăcii laterale cu sigla Rockridge gravată și șuruburi cu cap înecat" width="1470" height="1030">
+  </figure>
+  <div class="materials__body">
+    <h2 id="h-materiale">Din ce e făcută</h2>
+    <p>O platformă stă pe mașină ani de zile, prin noroi, sare și crengi. Am ales materialele după asta, nu după greutatea de pe fișa tehnică.</p>
+    <dl class="specs">
+      <div><dt>Plăci laterale</dt><dd>Oțel S355, 3 mm, tăiat cu laser și îndoit CNC</dd></div>
+      <div><dt>Traverse</dt><dd>Profil de aluminiu 6063-T6 cu canal în T pentru accesorii</dd></div>
+      <div><dt>Finisaj</dt><dd>Sablare, apoi vopsea în câmp electrostatic, negru mat texturat</dd></div>
+      <div><dt>Prindere</dt><dd>Șuruburi inox A2 cu cap înecat și piulițe autoblocante</dd></div>
+      <div><dt>Sarcină</dt><dd>75 kg în mers, 300 kg static (cort de pavilion cu doi oameni)</dd></div>
+      <div><dt>Garanție</dt><dd>5 ani pe sudură și vopsea</dd></div>
+    </dl>
+  </div>
+  <figure class="materials__detail">
+    <img src="assets/detaliu-suruburi.jpg" alt="Detaliu randat: deflectorul frontal prins cu șuruburi inox" width="1480" height="1026">
+  </figure>
+</section>
+
+<section class="field" aria-labelledby="h-teren">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="h-teren">Pe teren</h2>
+      <p>Hilux-ul nostru de test, cu platforma montată din 2023. Poze necosmetizate.</p>
+    </div>
+    <div class="mosaic">
+      <figure class="m1">
+        <img src="assets/canistre-led.jpg" alt="Două canistre de motorină și o bară LED montate pe platforma Rockridge" width="928" height="1270">
+        <figcaption>Suport canistre și bară LED de 42″ în fanta frontală.</figcaption>
+      </figure>
+      <figure class="m2">
+        <img src="assets/hilux-camp.jpg" alt="Toyota Hilux cu platformă Rockridge, parcat pe o pajiște" width="518" height="691">
+        <figcaption>Profil jos: platforma adaugă 9 cm peste pavilion.</figcaption>
+      </figure>
+      <figure class="m3">
+        <img src="assets/roata-cooper.jpg" alt="Roată cu anvelopă Cooper Discoverer STT Pro pe frunze ude" width="926" height="1236">
+        <figcaption>Apuseni, noiembrie. Platforma a rămas fără zgomot de vânt peste 100 km/h.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="install" id="montaj" aria-labelledby="h-montaj">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="h-montaj">Montaj în aproximativ două ore</h2>
+      <p>Vine cu toate șuruburile și cheile necesare. Dacă preferi, o montăm noi în atelier.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Desfaci ornamentele</h3><p>Scoți capacele de plastic de pe șinele pavilionului. Punctele de prindere originale rămân la vedere.</p></li>
+      <li><h3>Prinzi picioarele</h3><p>Fiecare picior e numerotat pentru poziția lui. Strângi cu mâna, fără cuplu final.</p></li>
+      <li><h3>Așezi platforma</h3><p>Două persoane, 24 kg. Aliniezi plăcile laterale peste picioare și introduci șuruburile.</p></li>
+      <li><h3>Strângi la cuplu</h3><p>12 Nm pe picioare, 20 Nm pe plăci. Verifici din nou după primii 200 km.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="faq" id="intrebari" aria-labelledby="h-faq">
+  <div class="wrap faq__in">
+    <h2 id="h-faq">Livrare și întrebări</h2>
+    <div class="faq__list">
+      <details open><summary>Cât durează livrarea?</summary><p>Platformele se fabrică pe comandă. Expediem în 7–10 zile lucrătoare prin curier, oriunde în România. Accesoriile pleacă în 2 zile.</p></details>
+      <details><summary>Cât costă transportul?</summary><p>Gratuit pentru comenzile de peste 1.000 lei. Sub această sumă, 39 lei.</p></details>
+      <details><summary>Cum pot plăti?</summary><p>Ramburs la curier sau prin transfer bancar. Pentru transfer, primești factura proformă pe e-mail după confirmarea comenzii.</p></details>
+      <details><summary>Modelul meu nu e în listă.</summary><p>Scrie-ne anul și versiunea mașinii. Dacă pavilionul are puncte de prindere, putem proiecta o platformă la comandă.</p></details>
+      <details><summary>Pot returna platforma?</summary><p>Da, în 14 zile de la primire, nemontată și în ambalajul original.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <img src="assets/logo-alb.png" alt="Rockridge" width="116" height="70">
+    <div>
+      <h2 class="foot__h">Contact</h2>
+      <p><a href="tel:+40700000000">0700 000 000</a><br><a href="mailto:salut@rockridge.ro">salut@rockridge.ro</a><br>Atelier: Timișoara, jud. Timiș</p>
+    </div>
+    <div>
+      <h2 class="foot__h">Informații</h2>
+      <p><a href="#">Termeni și condiții</a><br><a href="#">Politica de confidențialitate</a><br><a href="https://anpc.ro/ce-este-sal/" rel="noopener">ANPC – SAL</a><br><a href="https://ec.europa.eu/consumers/odr" rel="noopener">Soluționarea online a litigiilor</a></p>
+    </div>
+    <div>
+      <h2 class="foot__h">Urmărește-ne</h2>
+      <p><a href="https://instagram.com/" rel="noopener">Instagram</a><br><a href="https://facebook.com/" rel="noopener">Facebook</a></p>
+    </div>
+  </div>
+  <p class="wrap foot__legal">© 2026 Rockridge. Toate prețurile includ TVA.</p>
+</footer>
+
+<!-- Product dialog -->
+<dialog class="pd" data-pd aria-labelledby="pd-title">
+  <form method="dialog" class="pd__close"><button aria-label="Închide">Închide</button></form>
+  <div class="pd__in">
+    <div class="pd__gallery">
+      <img data-pd-img src="" alt="">
+      <div class="pd__thumbs" data-pd-thumbs></div>
+    </div>
+    <div class="pd__body">
+      <p class="pd__fit" data-pd-fit></p>
+      <h2 id="pd-title" data-pd-title></h2>
+      <p data-pd-desc></p>
+      <fieldset class="pd__opts" data-pd-opts>
+        <legend>Montaj</legend>
+        <label><input type="radio" name="montaj" value="0" checked> Montez singur <span>inclus</span></label>
+        <label><input type="radio" name="montaj" value="350"> Montaj în atelierul din Timișoara <span>+350 lei</span></label>
+      </fieldset>
+      <fieldset class="pd__opts" data-pd-addons>
+        <legend>Adaugă accesorii</legend>
+      </fieldset>
+      <div class="pd__buy">
+        <p class="price" data-pd-price></p>
+        <button class="btn btn--red" type="button" data-pd-add>Adaugă în coș</button>
+      </div>
+      <p class="pd__note" data-pd-note>Se fabrică pe comandă. Expediere în 7–10 zile lucrătoare.</p>
+    </div>
+  </div>
+</dialog>
+
+<!-- Cart drawer -->
+<dialog class="drawer" data-cart aria-labelledby="cart-title">
+  <div class="drawer__head">
+    <h2 id="cart-title">Coșul tău</h2>
+    <form method="dialog"><button class="link-btn">Închide</button></form>
+  </div>
+  <div class="drawer__body" data-cart-body></div>
+  <div class="drawer__foot" data-cart-foot></div>
+</dialog>
+
+<!-- Checkout -->
+<dialog class="checkout" data-checkout aria-labelledby="co-title">
+  <form class="checkout__form" data-co-form novalidate>
+    <div class="drawer__head">
+      <h2 id="co-title">Finalizează comanda</h2>
+      <button type="button" class="link-btn" data-co-close>Înapoi la coș</button>
+    </div>
+    <div class="checkout__grid">
+      <label>Nume și prenume<input name="nume" autocomplete="name" required></label>
+      <label>Telefon<input name="tel" type="tel" autocomplete="tel" required></label>
+      <label class="span2">E-mail<input name="email" type="email" autocomplete="email" required></label>
+      <label class="span2">Adresă de livrare<input name="adresa" autocomplete="street-address" required></label>
+      <label>Localitate<input name="oras" autocomplete="address-level2" required></label>
+      <label>Județ<select name="judet" required data-judete><option value="">Alege</option></select></label>
+      <fieldset class="span2 pay">
+        <legend>Plata</legend>
+        <label><input type="radio" name="plata" value="ramburs" checked> Ramburs la curier</label>
+        <label><input type="radio" name="plata" value="transfer"> Transfer bancar (primești proforma pe e-mail)</label>
+      </fieldset>
+      <label class="span2 check"><input type="checkbox" name="termeni" required> Am citit și sunt de acord cu termenii și condițiile.</label>
+    </div>
+    <p class="checkout__err" data-co-err role="alert"></p>
+    <div class="drawer__foot" data-co-sum></div>
+  </form>
+  <div class="checkout__done" data-co-done hidden>
+    <h2>Comanda a fost trimisă.</h2>
+    <p data-co-msg></p>
+    <form method="dialog"><button class="btn btn--dark">Înapoi în magazin</button></form>
+  </div>
+</dialog>
+
+<div class="toast" data-toast role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
