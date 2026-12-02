@@ -3,12 +3,155 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bobro: a pixel study buddy for your Mac · by Maquette</title>
-<meta name="description" content="Bobro is a pixel kitten that studies with you on your Mac. Focus sessions, word goals, exam countdowns and gentle nudges. It grows up when you do the work. Free, for Mac.">
-<meta property="og:title" content="Bobro: a pixel study buddy for your Mac">
-<meta property="og:description" content="A kitten that studies with you, keeps you focused and grows up when you do the work.">
-<meta property="og:image" content="https://maquette.ro/bobro/img/icon.png">
+<title>Bobro: study buddy desktop pet &amp; focus timer for Mac</title>
+<meta name="description" content="Bobro is a free pixel kitten that lives on your Mac and studies with you: Pomodoro focus sessions, word goals, deadlines and gentle nudges when you drift off. It grows up when you do the work.">
+<link rel="canonical" href="https://maquette.ro/bobro/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#DCD7EC">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bobro by Maquette">
+<meta property="og:url" content="https://maquette.ro/bobro/">
+<meta property="og:title" content="Bobro: a pixel kitten that studies with you on your Mac">
+<meta property="og:description" content="Focus sessions, word goals and deadlines with a desktop pet that grows when you study, and turns into a ghost when you don't. Free, for Mac.">
+<meta property="og:image" content="https://maquette.ro/bobro/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bobro, a pixel kitten in a beanie: a study buddy for your Mac">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bobro: a pixel kitten that studies with you on your Mac">
+<meta name="twitter:description" content="A desktop pet and focus timer for students. It grows when you study. Free, for Mac.">
+<meta name="twitter:image" content="https://maquette.ro/bobro/img/og.png">
 <link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="builder.json" as="fetch" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://maquette.ro/bobro/#app",
+      "name": "Bobro",
+      "alternateName": "Bobro study kitten",
+      "description": "A pixel kitten desktop pet for Mac that studies with you: Pomodoro focus sessions, word goals, deadlines, distraction nudges and break reminders. It grows up when you do the work.",
+      "url": "https://maquette.ro/bobro/",
+      "image": "https://maquette.ro/bobro/img/og.png",
+      "applicationCategory": "EducationalApplication",
+      "applicationSubCategory": "Study timer",
+      "operatingSystem": "macOS 14 or later",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@id": "https://maquette.ro/#org" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://maquette.ro/#org",
+      "name": "Maquette",
+      "url": "https://maquette.ro/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://maquette.ro/bobro/",
+      "url": "https://maquette.ro/bobro/",
+      "name": "Bobro: study buddy desktop pet & focus timer for Mac",
+      "about": { "@id": "https://maquette.ro/bobro/#app" },
+      "inLanguage": "en"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is Bobro free?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Studying with Bobro is free. Some wardrobe items can be unlocked, and you can buy the kitten a coffee to support it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which Macs does it work on?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Any Mac with macOS 14 Sonoma or later. On MacBooks with a notch, Bobro lives in the notch too: hover it to open your kitten's home, study timer, deadlines and wardrobe."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is there a Windows or iPhone version?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not yet. Bobro is Mac only for now."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does the focus timer work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Start a session with a goal and a subject. You study in rounds, 25 minutes of focus and 5 of break by default, and you can change both. At the end you get a recap, and the kitten gets fed."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What counts as studying?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "During a session, your typing and your time in study apps feed the kitten: Preview, PDF Expert, Anki, Notes, Pages, Word, Obsidian and Notion, plus any course websites you add."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What happens if I get distracted?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "If you drift to YouTube, TikTok, Instagram, Discord or Reddit during a session, after a minute your kitten gives you a look. After three minutes it paws at the screen. There's no punishment beyond the recap."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What if I stop studying?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Your kitten gets scruffy, then sick, and after about three days without care it turns into a little ghost. Three good study days bring it back."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does Bobro ask for keyboard access?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "macOS asks before any app can notice typing. Bobro counts your typing to feed the kitten and to track your word goals."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "When can I get it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Soon. Reserve your kitten with your email at the top of this page and you'll be among the first to get it."
+   }
+  }
+ ]
+}
+</script>
+<!-- Analytics: Cloudflare Web Analytics (free, no cookies, no consent banner needed).
+     Paste the token from Cloudflare dashboard > Analytics & Logs > Web Analytics > Add a site (choose the JS snippet). -->
+<script>
+  (function () {
+    var token = 'c0c6b4804ce8460b9b42980e804ad6c8';
+    if (!token || location.hostname !== 'maquette.ro') return;
+    var s = document.createElement('script');
+    s.defer = true;
+    s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    s.setAttribute('data-cf-beacon', JSON.stringify({ token: token }));
+    document.head.appendChild(s);
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
@@ -149,6 +292,15 @@
   .sub-title { font-size: clamp(22px, 3vw, 26px); margin: 30px 0 6px; }
   @media (prefers-reduced-motion: reduce) { .ward.legendary { animation: none; } }
 
+  .faq { display: grid; gap: 10px; max-width: 760px; }
+  .faq details { background: #fff; border: 2px solid var(--ink); border-radius: 10px; padding: 0 16px; }
+  .faq summary { font: 500 19px/1.3 "Pixelify Sans", monospace; cursor: pointer; padding: 14px 0; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::before { content: "+"; display: inline-block; width: 1.2em; font-weight: 700; }
+  .faq details[open] summary::before { content: "\2013"; }
+  .faq details[open] summary { border-bottom: 2px dashed var(--line); }
+  .faq p { margin: 12px 0 16px; color: var(--muted); }
+
   footer { padding: 22px 0 40px; border-top: 2px dashed var(--line); font-size: 14px; color: var(--muted); }
   footer p { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; }
 
@@ -191,7 +343,7 @@
 
     <div>
       <h1>Bobro</h1>
-      <p class="tag">A pixel kitten that studies with you. It keeps you focused, counts your words, and grows up when you do the work.</p>
+      <p class="tag">A pixel kitten that studies with you on your Mac. It keeps you focused, counts your words, and grows up when you do the work.</p>
 
       <div class="pick" role="group" aria-label="Build your kitten">
         <span id="l-body">Body</span><div class="row" id="opt-body" role="group" aria-labelledby="l-body"></div>
@@ -300,6 +452,30 @@
 
   </section>
 
+  <section aria-labelledby="faq">
+    <h2 class="section-title" id="faq">Questions</h2>
+    <div class="faq">
+      <details><summary>Is Bobro free?</summary>
+        <p>Yes. Studying with Bobro is free. Some wardrobe items can be unlocked, and you can buy the kitten a coffee to support it.</p></details>
+      <details><summary>Which Macs does it work on?</summary>
+        <p>Any Mac with macOS 14 Sonoma or later. On MacBooks with a notch, Bobro lives in the notch too: hover it to open your kitten's home, study timer, deadlines and wardrobe.</p></details>
+      <details><summary>Is there a Windows or iPhone version?</summary>
+        <p>Not yet. Bobro is Mac only for now.</p></details>
+      <details><summary>How does the focus timer work?</summary>
+        <p>Start a session with a goal and a subject. You study in rounds, 25 minutes of focus and 5 of break by default, and you can change both. At the end you get a recap, and the kitten gets fed.</p></details>
+      <details><summary>What counts as studying?</summary>
+        <p>During a session, your typing and your time in study apps feed the kitten: Preview, PDF Expert, Anki, Notes, Pages, Word, Obsidian and Notion, plus any course websites you add.</p></details>
+      <details><summary>What happens if I get distracted?</summary>
+        <p>If you drift to YouTube, TikTok, Instagram, Discord or Reddit during a session, after a minute your kitten gives you a look. After three minutes it paws at the screen. There's no punishment beyond the recap.</p></details>
+      <details><summary>What if I stop studying?</summary>
+        <p>Your kitten gets scruffy, then sick, and after about three days without care it turns into a little ghost. Three good study days bring it back.</p></details>
+      <details><summary>Why does Bobro ask for keyboard access?</summary>
+        <p>macOS asks before any app can notice typing. Bobro counts your typing to feed the kitten and to track your word goals.</p></details>
+      <details><summary>When can I get it?</summary>
+        <p>Soon. Reserve your kitten with your email at the top of this page and you'll be among the first to get it.</p></details>
+    </div>
+  </section>
+
   <section aria-labelledby="next" id="vote-section">
     <h2 class="section-title" id="next">What should Bobro learn next?</h2>
     <p class="lead">Pick up to 2. We build what most people want.</p>
@@ -314,10 +490,21 @@
 <script>
   // ---------- Sending (Web3Forms, the same service as Maquette's contact form) ----------
   const ACCESS_KEY = 'e4fcc064-c39f-4709-b4b2-be2980dcea64';
+  // Where the visitor came from (?ref=tt from the TikTok bio, ?ref=ig, utm_source…, else the referrer).
+  // Sent with each reservation and vote, so the emails show which channel brings sign-ups.
+  const SOURCE = (() => {
+    try {
+      const q = new URLSearchParams(location.search);
+      const v = q.get('ref') || q.get('utm_source');
+      if (v) sessionStorage.setItem('bobro-source', v.slice(0, 40));
+      return sessionStorage.getItem('bobro-source') || (document.referrer ? new URL(document.referrer).hostname : 'direct');
+    } catch (_) { return 'unknown'; }
+  })();
+
   async function send(fields) {
     const res = await fetch('https://api.web3forms.com/submit', {
       method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ access_key: ACCESS_KEY, from_name: 'Bobro page (maquette.ro/bobro)', ...fields })
+      body: JSON.stringify({ access_key: ACCESS_KEY, from_name: 'Bobro page (maquette.ro/bobro)', source: SOURCE, ...fields })
     });
     const json = await res.json();
     if (!json.success) throw new Error(json.message || 'failed');

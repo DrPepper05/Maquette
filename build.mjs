@@ -67,7 +67,7 @@ const cpOptions = {
   filter: (src) => !src.includes('node_modules') && !src.includes('.DS_Store')
 };
 
-for (const dir of ['assets', 'components', 'styles', 'showcase', 'preview', 'furniture', 'projects', 'bobro', '27duesette']) {
+for (const dir of ['assets', 'components', 'styles', 'showcase', 'preview', 'furniture', 'projects', 'bobro', '27duesette', 'suiseki']) {
   const srcPath = join(root, dir);
   if (existsSync(srcPath)) {
     cpSync(srcPath, join(distDir, dir), cpOptions);
@@ -112,4 +112,14 @@ writeFileSync(join(distDir, '_redirects'), '/Mobila /mobila/ 301\n/Mobila/* /mob
 // Ensure GitHub Pages serves all assets correctly and custom domain is preserved
 writeFileSync(join(distDir, '.nojekyll'), '');
 writeFileSync(join(distDir, 'CNAME'), 'maquette.ro\n');
+
+// SEO: robots.txt + sitemap.xml. Add a page to SITEMAP when it should show up in search.
+const SITEMAP = ['/', '/bobro/'];
+const today = new Date().toISOString().slice(0, 10);
+writeFileSync(join(distDir, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: https://maquette.ro/sitemap.xml\n');
+writeFileSync(join(distDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${SITEMAP.map((p) => `  <url><loc>https://maquette.ro${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+</urlset>
+`);
 console.log('✓ Successfully populated dist/ directory for deployment.');
