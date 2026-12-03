@@ -34,6 +34,19 @@ var PROJECTS = [
     tagline: 'Built for the road after the asphalt.'
   },
   {
+    slug: 'lucarna',
+    href: 'showcase-mobila/',
+    title: 'Lucarna',
+    client: 'Lucarna (concept)',
+    year: 2026,
+    category: 'Windows & Doors · Website',
+    headline: 'Windows and doors made to measure, presented like an architect\'s drawing set.',
+    story: 'Showcase site for Romanian window and door makers, built around a fictional factory in Brașov. The hero photo is marked up like a drawing, with dimension lines and numbered callouts drawn onto the glazing. Every project opens a window schedule whose elevations are generated to scale from data, with the real opening symbols, sizes and quantities, and the quote form picks up the project you came from. Colours are the trade\'s own: anthracite RAL 7016, white and golden oak. In Romanian and English.',
+    palette: ['#383E42', '#EEF1F1', '#97571F', '#1B1F21'],
+    lineColor: '#D6925A',
+    tagline: 'Made to measure, drawn to scale.'
+  },
+  {
     slug: 'northwind',
     title: 'Northwind',
     client: 'Northwind Logistics',
