@@ -2,6 +2,10 @@
 
 Instructions for Claude Code sessions working in this repository.
 
+## Home page (user decision, 2026-12-05)
+
+The home page and `privacy.html` are now plain static files at the repository root (`index.html`, `style.css`, `app.js`, `fonts/`). They use **Onest**, with the wordmark in **Outfit Black**, both self-hosted. The font rule below applies to the other pages, not to these two. `build.mjs` copies them into `dist/`; the earlier home page is in the tag `archive/site-2026-12-05`.
+
 ## Typography — closed set, no exceptions
 
 The site loads exactly three typefaces (declared in the font `<link>` in `index.html`'s `<head>`, and duplicated in every other entry point — `Mobila/`, `furniture/`, `components/mobila/`, each `showcase/*` page):
